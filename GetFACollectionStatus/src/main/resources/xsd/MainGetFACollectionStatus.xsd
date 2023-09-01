@@ -1,0 +1,5 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.telkomsel.com/eai/pro/GetFACollectionStatus/v1.0" xmlns:req="http://www.telkomsel.com/eai/pro/GetFACollectionStatusRq/v1.0" xmlns:res="http://www.telkomsel.com/eai/pro/GetFACollectionStatusRs/v1.0" xmlns:headr="http://www.oracle.com" xmlns:jxb="https://jakarta.ee/xml/ns/jaxb" elementFormDefault="qualified">
+    <xs:import namespace="http://www.telkomsel.com/eai/pro/GetFACollectionStatusRq/v1.0" schemaLocation="ReqRes/GetFACollectionStatusRq.xsd"/>
+	<xs:import namespace="http://www.telkomsel.com/eai/pro/GetFACollectionStatusRs/v1.0" schemaLocation="ReqRes/GetFACollectionStatusRs.xsd"/>
+	<xs:import namespace="http://www.oracle.com" schemaLocation="ReqRes/GetFACollectionStatusHeader.xsd"/>  
+</xs:schema>

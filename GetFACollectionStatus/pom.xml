@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.1.0</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	
+	<groupId>com.oracle</groupId>
+	<artifactId>soapexample</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>${packaging.type}</packaging>
+	
+	<name>soapexample</name>
+	<description>Demo project for Spring Boot</description>
+	
+	<properties>
+		<java.version>17</java.version>
+		<jakarta-xml-api.version>4.0.0</jakarta-xml-api.version>
+		<packaging.type>jar</packaging.type>
+		<maven.test.skip>true</maven.test.skip>
+		<httpclient.version>4.5.14</httpclient.version>
+	</properties>
+	
+	
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<dependency>
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>	
+    		<groupId>org.apache.httpcomponents</groupId>	
+    		<artifactId>httpclient</artifactId>	
+    		<version>${httpclient.version}</version>	
+		</dependency>
+		<dependency>
+    		<groupId>org.springframework.ws</groupId>
+    		<artifactId>spring-ws-core</artifactId>
+		</dependency>
+		
+		<!-- SOAP library -->
+		<dependency>
+    		<groupId>wsdl4j</groupId>
+    		<artifactId>wsdl4j</artifactId>
+		</dependency>
+		<dependency>
+   			<groupId>jakarta.xml.bind</groupId>
+   			<artifactId>jakarta.xml.bind-api</artifactId>
+   			<version>${jakarta-xml-api.version}</version>
+		</dependency>
+		<dependency>
+    		<groupId>org.apache.ws.xmlschema</groupId>
+    		<artifactId>xmlschema-core</artifactId>
+    		<version>2.2.4</version>
+		</dependency>
+		<!-- -->
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>jaxb2-maven-plugin</artifactId>
+				<version>3.1.0</version>
+				<executions>
+					<execution>
+						<id>xjc-schema1</id>
+						<goals>
+							<goal>xjc</goal>
+						</goals>
+						<configuration>
+							<!-- Use all XSDs under the west directory for sources here. -->
+                			<sources>
+                    			<source>src/main/resources/xsd/MainGetFACollectionStatus.xsd</source>
+                			</sources>
+
+                			<!-- Package name of the generated sources. -->
+                			<packageName>com.oracle.example.testing.soap.ws.soap</packageName>
+						</configuration>
+					</execution>
+					<execution>
+						<id>xjc-schema2</id>
+						<goals>
+							<goal>xjc</goal>
+						</goals>
+						<configuration>
+							<!-- Use all XSDs under the west directory for sources here. -->
+                			<sources>
+                    			<source>src/main/resources/xsd/MainASMTicket.xsd</source>
+                			</sources>
+
+                			<!-- Package name of the generated sources. -->
+                			<packageName>com.oracle.example.testing.soap.ws.ASMTicket</packageName>
+                			<outputDirectory>${project.build.directory}/generated-sources/java/schema2</outputDirectory>
+						</configuration>
+					</execution>
+					<execution>
+						<id>xjc-schema3</id>
+						<goals>
+							<goal>xjc</goal>
+						</goals>
+						<configuration>
+        			<sourceType>wsdl</sourceType>
+        			<sources>
+            			<source>/src/main/resources/wsdl/CM_SearchServicesWSDL.wsdl</source>
+        			</sources>
+        			<outputDirectory>${project.build.directory}/generated-sources/java/schema3</outputDirectory>
+        			<packageName>com.oracle.example.testing.soap.ws.CM_SearchServices</packageName>
+        			<noPackageLevelAnnotations>true</noPackageLevelAnnotations>
+    			</configuration>
+					</execution>
+					<execution>
+						<id>xjc-schema4</id>
+						<goals>
+							<goal>xjc</goal>
+						</goals>
+						<configuration>
+        			<sourceType>wsdl</sourceType>
+        			<sources>
+            			<source>/src/main/resources/wsdl/CM_AccountServices.wsdl</source>
+        			</sources>
+        			<outputDirectory>${project.build.directory}/generated-sources/java/schema4</outputDirectory>
+        			<packageName>com.oracle.example.testing.soap.ws.CM_AccountServices</packageName>
+        			<noPackageLevelAnnotations>true</noPackageLevelAnnotations>
+    			</configuration>
+					</execution>
+					<execution>
+						<id>xjc-schema5</id>
+						<goals>
+							<goal>xjc</goal>
+						</goals>
+						<configuration>
+        			<sourceType>wsdl</sourceType>
+        			<sources>
+            			<source>/src/main/resources/wsdl/AR_ARBIRAccountServices.wsdl</source>
+        			</sources>
+        			<outputDirectory>${project.build.directory}/generated-sources/java/schema5</outputDirectory>
+        			<packageName>com.oracle.example.testing.soap.ws.AR_ARBIRAccountServices</packageName>
+        			<noPackageLevelAnnotations>true</noPackageLevelAnnotations>
+    			</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

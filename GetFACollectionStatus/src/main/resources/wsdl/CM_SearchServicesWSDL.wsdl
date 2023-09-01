@@ -1,0 +1,3498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns:intf="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns:tns2="http://datatypes.csm3g.amdocs" xmlns:tns3="http://core.acmarch.amdocs" xmlns:tns4="http://webservices.fw.jf.amdocs" xmlns:tns5="http://v1.CommonHeader.awsi.amdocs.com" xmlns:tns6="http://exceptions.csm3g.amdocs" xmlns:tns7="http://exceptions.acmarch.amdocs" xmlns:tns8="http://lang.java" xmlns:tns9="http://messageHandling.jutil.amdocs" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+
+  <wsdl:types>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <element name="l9SearchAccountByResource">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="resourceSearchInputInfo" nillable="true" type="tns2:ResourceSearchInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9SearchAccountByResourceResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="l9SearchAccountByResourceReturn" nillable="true" type="tns2:AccountSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="fault" type="tns6:CMException"/>
+
+      <element name="l9RetrieveOnlyAccountIdByResource">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="resourceInfo" nillable="true" type="tns2:ResourceSearchInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9RetrieveOnlyAccountIdByResourceResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="l9RetrieveOnlyAccountIdByResourceReturn" nillable="true" type="tns2:AccountSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetTcashBillProfile">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchCriteria" nillable="true" type="tns2:CM9TCashSearchCriteria"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetTcashBillProfileResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetTcashBillProfileReturn" nillable="true" type="tns2:CM9TCashBillProfile"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetSubInfoByCollAccount">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetSubInfoByCollAccountResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetSubInfoByCollAccountReturn" nillable="true" type="tns2:CM9PgSubInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetAccAndCollInfo">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="primaryMSISDN" nillable="true" type="tns2:CM9MsisdnInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetAccAndCollInfoResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetAccAndCollInfoReturn" nillable="true" type="tns2:CM9PgAccountInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetSubInfoByPrimaryMSISDN">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="primaryMSISDN" nillable="true" type="tns2:CM9MsisdnInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetSubInfoByPrimaryMSISDNResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetSubInfoByPrimaryMSISDNReturn" nillable="true" type="tns2:CM9PgSubInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchBillingArrangementByName">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="nameSearchInfo" nillable="true" type="tns2:NameSearchInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchBillingArrangementByNameResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchBillingArrangementByNameReturn" nillable="true" type="tns2:BillingArrangementSearchResultListInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchCustomerbyAccountBa">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchCustomerbyAccountBaResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchCustomerbyAccountBaReturn" nillable="true" type="tns2:SearchCustomerAccountBaOutputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByResource2">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="CM3ResourceSearchInputWithDateInfo" nillable="true" type="tns2:CM3ResourceSearchInputWithDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByResource2Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchSubscriberByResource2Return" nillable="true" type="tns2:CM3SubscriberSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l3GetPayChannelByResource">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="resourceInput" nillable="true" type="tns2:CM3ResourceSearchInputWithDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l3GetPayChannelByResourceResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="l3GetPayChannelByResourceReturn" nillable="true" type="tns2:CM3PayChannelSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountByName">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="nameSearchInfo" nillable="true" type="tns2:NameSearchInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountByNameResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchAccountByNameReturn" nillable="true" type="tns2:AccountSearchResultListInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchPayChannel">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelSearchInputInfo" nillable="true" type="tns2:PayChannelSearchInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchPayChannelResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchPayChannelReturn" nillable="true" type="tns2:PayChannelSearchResultListInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchCustomerById">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchCustomerByIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchCustomerByIdReturn" nillable="true" type="tns2:CustomerSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberBySubscrId">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="subscriberIdInfo" nillable="true" type="tns2:SubscriberIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberBySubscrIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchSubscriberBySubscrIdReturn" nillable="true" type="tns2:SubscriberSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchCustomerByName">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="nameSearchInfo" nillable="true" type="tns2:NameSearchInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchCustomerByNameResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchCustomerByNameReturn" nillable="true" type="tns2:CustomerSearchResultListInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountByResource">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="resourceSearchInputInfo" nillable="true" type="tns2:ResourceSearchInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountByResourceResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchAccountByResourceReturn" nillable="true" type="tns2:AccountSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByName">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="nameSearchInfo" nillable="true" type="tns2:NameSearchInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByNameResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchSubscriberByNameReturn" nillable="true" type="tns2:SubscriberSearchResultListInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountById">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountByIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchAccountByIdReturn" nillable="true" type="tns2:AccountSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByResource1">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="resourceSearchInputInfo" nillable="true" type="tns2:ResourceSearchInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="isPrimaryResourceIndicatorInfo" nillable="true" type="tns2:YesNoIndicatorInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByResource1Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchSubscriberByResource1Return" nillable="true" type="tns2:SubscriberSearchResultListInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByResource">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="resourceSearchInputInfo" nillable="true" type="tns2:ResourceSearchInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="yesNoIndicatorInfo" nillable="true" type="tns2:YesNoIndicatorInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchSubscriberByResourceResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchSubscriberByResourceReturn" nillable="true" type="tns2:SubscriberSearchResultInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://core.acmarch.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType abstract="true" name="AbstractDatatype">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://datatypes.csm3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="ResourceSearchInputInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="parameterType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="parameterValue" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9PrimaryInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountCollectionDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9TCashSearchCriteria">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="l9TransactionID" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9Msisdn" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9TCashChargeInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="transactionType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="tCashTrxId" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="chargeId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="chargeAmount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="taxAmount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="transactionDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9TCashBillProfile">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionStatus" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditLimit" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="responsibilityType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="pricePlan" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="msisdn" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activationDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="region" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billCycle" type="xsd:short"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="chargeInfoArrArray" nillable="true" type="tns2:CM9TCashChargeInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9PgFileInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="fileName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="filePath" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="batchId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="status" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9PgSubDetails">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="subscriberNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="roamingOfferInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subscriberStatus" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="imsi" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="msisdn" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9PgSubInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="l9LargeInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="fileInfoDetails" nillable="true" type="tns2:CM9PgFileInfo"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="subscriberInfoArrArray" nillable="true" type="tns2:CM9PgSubDetails"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9MsisdnInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="flowIndicator" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="msisdn" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9PgAccountInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountID" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="responsibilityType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="currentOutstandingBalance" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionStage" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="NameSearchInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="matchElement2" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="matchElement1" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="matchElement4" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="deepSearchInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="element1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="matchElement3" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="element2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="element3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="element4" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="startCollectionInd" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PaginationInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="pageNumber" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="pageSize" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="numberOfRows" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementSearchResultListInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementSearchResultListArray" nillable="true" type="tns2:BillingArrangementSearchResultInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CustomerIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9amid" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9amname" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="SearchCustomerAccountBaOutputInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM3ResourceSearchInputWithDateInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="purchaseDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resourceValue" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resourceType" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM3SearchResourceAddress">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="emailAddress" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="city" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="postalCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="state" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM3SubscriberSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="firstName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="lastName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingCurrency" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerID" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subscriberNumber" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingAddress" nillable="true" type="tns2:CM3SearchResourceAddress"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subscriberAddress" nillable="true" type="tns2:CM3SearchResourceAddress"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="status" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM3PayChannelSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentCategory" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="description" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelId" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountSearchResultListInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="accountSearchResultListArray" nillable="true" type="tns2:AccountSearchResultInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelSearchInputInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentCategory" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="statusDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentCategory" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalId" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="description" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelStatus" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementInAccount" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentMethod" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelInBillingArrangement" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelSearchResultListInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="payChannelSearchResultInfoArray" nillable="true" type="tns2:PayChannelSearchResultInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CustomerSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="SubscriberIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="subscrNumber" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="SubscriberSearchResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="primaryResourceValue" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subscriberType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resourceExpirationDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="primaryResourceType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subStatusDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subscrNumber" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="subStatus" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resourceEffectiveDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="pricePlan" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resourceType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resourceValue" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CustomerSearchResultListInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="customerSearchResultListArray" nillable="true" type="tns2:CustomerSearchResultInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="SubscriberSearchResultListInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="subscriberSearchResultListArray" nillable="true" type="tns2:SubscriberSearchResultInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="YesNoIndicatorInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="yesNoIndicator" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ExternalIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="externalId" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalIdNull" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalIdSensitive" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalIdUnAssigned" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="fields" nillable="true" type="tns2:ExternalIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="notAssignedAll" type="xsd:boolean"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ActivityResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="fields" nillable="true" type="tns2:ActivityResultInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="notAssignedAll" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultCode" type="xsd:short"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultCodeNull" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultCodeSensitive" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultCodeUnAssigned" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultMessage" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultMessageNull" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultMessageSensitive" type="xsd:boolean"/>
+
+              <element maxOccurs="1" minOccurs="0" name="resultMessageUnAssigned" type="xsd:boolean"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="MoveSubscriberResultInfo">
+
+        <complexContent>
+
+          <extension base="tns2:SubscriberIdInfo">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="externalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityResultInfo" nillable="true" type="tns2:ActivityResultInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://v1.CommonHeader.awsi.amdocs.com" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="CommonHeader">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://webservices.fw.jf.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="JFWebServiceHeader">
+
+        <complexContent>
+
+          <extension base="tns5:CommonHeader">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="securedTicket" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://xml.apache.org/xml-soap" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="Vector">
+
+        <sequence>
+
+          <element maxOccurs="unbounded" minOccurs="0" name="item" type="xsd:anyType"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://exceptions.acmarch.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType name="ACMErrorCategory">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="mCategory" nillable="true" type="xsd:string"/>
+
+        </sequence>
+
+      </complexType>
+
+      <complexType abstract="true" name="ACMException">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="lastFormattingMode" type="xsd:byte"/>
+
+          <element maxOccurs="1" minOccurs="0" name="attachedMessages" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mAttachedExceptions" nillable="true" type="apachesoap:Vector"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mCategory" nillable="true" type="tns7:ACMErrorCategory"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mSeverity" type="xsd:int"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedMessage" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mNestedException" nillable="true" type="tns8:Exception"/>
+
+          <element maxOccurs="unbounded" minOccurs="0" name="mErrorParamsArray" nillable="true" type="xsd:anyType"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedLogMessage" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mIsPublished" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mIsResubmitable" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="clientVisible" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mMsgRepository" nillable="true" type="tns9:MessageRepository"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedMode" type="xsd:byte"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://lang.java" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType name="Exception">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://messageHandling.jutil.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType abstract="true" name="MessageRepository">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="messageId" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="bundleName" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="applicationName" nillable="true" type="xsd:string"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://exceptions.csm3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="ValidateException">
+
+        <complexContent>
+
+          <extension base="tns7:ACMException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CMException">
+
+        <complexContent>
+
+          <extension base="tns6:ValidateException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+  </wsdl:types>
+
+
+    <wsdl:message name="l9RetrieveOnlyAccountIdByResourceRequest">
+
+
+        <wsdl:part element="intf:l9RetrieveOnlyAccountIdByResource" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchCustomerByIdResponse">
+
+
+        <wsdl:part element="intf:searchCustomerByIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetTcashBillProfileRequest">
+
+
+        <wsdl:part element="intf:l9GetTcashBillProfile" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByResourceResponse">
+
+
+        <wsdl:part element="intf:searchAccountByResourceResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetAccAndCollInfoRequest">
+
+
+        <wsdl:part element="intf:l9GetAccAndCollInfo" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetSubInfoByPrimaryMSISDNRequest">
+
+
+        <wsdl:part element="intf:l9GetSubInfoByPrimaryMSISDN" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetTcashBillProfileResponse">
+
+
+        <wsdl:part element="intf:l9GetTcashBillProfileResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchBillingArrangementByNameRequest">
+
+
+        <wsdl:part element="intf:searchBillingArrangementByName" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9RetrieveOnlyAccountIdByResourceResponse">
+
+
+        <wsdl:part element="intf:l9RetrieveOnlyAccountIdByResourceResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByNameRequest">
+
+
+        <wsdl:part element="intf:searchAccountByName" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9SearchAccountByResourceResponse">
+
+
+        <wsdl:part element="intf:l9SearchAccountByResourceResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="CMException">
+
+
+        <wsdl:part element="intf:fault" name="fault">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchPayChannelRequest">
+
+
+        <wsdl:part element="intf:searchPayChannel" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchCustomerByNameResponse">
+
+
+        <wsdl:part element="intf:searchCustomerByNameResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByResource1Request">
+
+
+        <wsdl:part element="intf:searchSubscriberByResource1" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchBillingArrangementByNameResponse">
+
+
+        <wsdl:part element="intf:searchBillingArrangementByNameResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetSubInfoByPrimaryMSISDNResponse">
+
+
+        <wsdl:part element="intf:l9GetSubInfoByPrimaryMSISDNResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByResource2Request">
+
+
+        <wsdl:part element="intf:searchSubscriberByResource2" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByIdResponse">
+
+
+        <wsdl:part element="intf:searchAccountByIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByResource2Response">
+
+
+        <wsdl:part element="intf:searchSubscriberByResource2Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByNameResponse">
+
+
+        <wsdl:part element="intf:searchSubscriberByNameResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByIdRequest">
+
+
+        <wsdl:part element="intf:searchAccountById" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByResourceRequest">
+
+
+        <wsdl:part element="intf:searchSubscriberByResource" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetSubInfoByCollAccountResponse">
+
+
+        <wsdl:part element="intf:l9GetSubInfoByCollAccountResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchCustomerByNameRequest">
+
+
+        <wsdl:part element="intf:searchCustomerByName" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByResource1Response">
+
+
+        <wsdl:part element="intf:searchSubscriberByResource1Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByResourceResponse">
+
+
+        <wsdl:part element="intf:searchSubscriberByResourceResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByResourceRequest">
+
+
+        <wsdl:part element="intf:searchAccountByResource" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberByNameRequest">
+
+
+        <wsdl:part element="intf:searchSubscriberByName" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l3GetPayChannelByResourceResponse">
+
+
+        <wsdl:part element="intf:l3GetPayChannelByResourceResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchCustomerByIdRequest">
+
+
+        <wsdl:part element="intf:searchCustomerById" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9SearchAccountByResourceRequest">
+
+
+        <wsdl:part element="intf:l9SearchAccountByResource" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l3GetPayChannelByResourceRequest">
+
+
+        <wsdl:part element="intf:l3GetPayChannelByResource" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberBySubscrIdRequest">
+
+
+        <wsdl:part element="intf:searchSubscriberBySubscrId" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchCustomerbyAccountBaRequest">
+
+
+        <wsdl:part element="intf:searchCustomerbyAccountBa" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchPayChannelResponse">
+
+
+        <wsdl:part element="intf:searchPayChannelResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchCustomerbyAccountBaResponse">
+
+
+        <wsdl:part element="intf:searchCustomerbyAccountBaResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByNameResponse">
+
+
+        <wsdl:part element="intf:searchAccountByNameResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchSubscriberBySubscrIdResponse">
+
+
+        <wsdl:part element="intf:searchSubscriberBySubscrIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetSubInfoByCollAccountRequest">
+
+
+        <wsdl:part element="intf:l9GetSubInfoByCollAccount" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetAccAndCollInfoResponse">
+
+
+        <wsdl:part element="intf:l9GetAccAndCollInfoResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:portType name="SearchServices">
+
+
+        <wsdl:operation name="l9SearchAccountByResource">
+
+
+            <wsdl:input message="intf:l9SearchAccountByResourceRequest" name="l9SearchAccountByResourceRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9SearchAccountByResourceResponse" name="l9SearchAccountByResourceResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9RetrieveOnlyAccountIdByResource">
+
+
+            <wsdl:input message="intf:l9RetrieveOnlyAccountIdByResourceRequest" name="l9RetrieveOnlyAccountIdByResourceRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9RetrieveOnlyAccountIdByResourceResponse" name="l9RetrieveOnlyAccountIdByResourceResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetTcashBillProfile">
+
+
+            <wsdl:input message="intf:l9GetTcashBillProfileRequest" name="l9GetTcashBillProfileRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetTcashBillProfileResponse" name="l9GetTcashBillProfileResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetSubInfoByCollAccount">
+
+
+            <wsdl:input message="intf:l9GetSubInfoByCollAccountRequest" name="l9GetSubInfoByCollAccountRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetSubInfoByCollAccountResponse" name="l9GetSubInfoByCollAccountResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetAccAndCollInfo">
+
+
+            <wsdl:input message="intf:l9GetAccAndCollInfoRequest" name="l9GetAccAndCollInfoRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetAccAndCollInfoResponse" name="l9GetAccAndCollInfoResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetSubInfoByPrimaryMSISDN">
+
+
+            <wsdl:input message="intf:l9GetSubInfoByPrimaryMSISDNRequest" name="l9GetSubInfoByPrimaryMSISDNRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetSubInfoByPrimaryMSISDNResponse" name="l9GetSubInfoByPrimaryMSISDNResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchBillingArrangementByName">
+
+
+            <wsdl:input message="intf:searchBillingArrangementByNameRequest" name="searchBillingArrangementByNameRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchBillingArrangementByNameResponse" name="searchBillingArrangementByNameResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchCustomerbyAccountBa">
+
+
+            <wsdl:input message="intf:searchCustomerbyAccountBaRequest" name="searchCustomerbyAccountBaRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchCustomerbyAccountBaResponse" name="searchCustomerbyAccountBaResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByResource2">
+
+
+            <wsdl:input message="intf:searchSubscriberByResource2Request" name="searchSubscriberByResource2Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchSubscriberByResource2Response" name="searchSubscriberByResource2Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l3GetPayChannelByResource">
+
+
+            <wsdl:input message="intf:l3GetPayChannelByResourceRequest" name="l3GetPayChannelByResourceRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l3GetPayChannelByResourceResponse" name="l3GetPayChannelByResourceResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountByName">
+
+
+            <wsdl:input message="intf:searchAccountByNameRequest" name="searchAccountByNameRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountByNameResponse" name="searchAccountByNameResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchPayChannel">
+
+
+            <wsdl:input message="intf:searchPayChannelRequest" name="searchPayChannelRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchPayChannelResponse" name="searchPayChannelResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchCustomerById">
+
+
+            <wsdl:input message="intf:searchCustomerByIdRequest" name="searchCustomerByIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchCustomerByIdResponse" name="searchCustomerByIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberBySubscrId">
+
+
+            <wsdl:input message="intf:searchSubscriberBySubscrIdRequest" name="searchSubscriberBySubscrIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchSubscriberBySubscrIdResponse" name="searchSubscriberBySubscrIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchCustomerByName">
+
+
+            <wsdl:input message="intf:searchCustomerByNameRequest" name="searchCustomerByNameRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchCustomerByNameResponse" name="searchCustomerByNameResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountByResource">
+
+
+            <wsdl:input message="intf:searchAccountByResourceRequest" name="searchAccountByResourceRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountByResourceResponse" name="searchAccountByResourceResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByName">
+
+
+            <wsdl:input message="intf:searchSubscriberByNameRequest" name="searchSubscriberByNameRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchSubscriberByNameResponse" name="searchSubscriberByNameResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountById">
+
+
+            <wsdl:input message="intf:searchAccountByIdRequest" name="searchAccountByIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountByIdResponse" name="searchAccountByIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByResource1">
+
+
+            <wsdl:input message="intf:searchSubscriberByResource1Request" name="searchSubscriberByResource1Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchSubscriberByResource1Response" name="searchSubscriberByResource1Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByResource">
+
+
+            <wsdl:input message="intf:searchSubscriberByResourceRequest" name="searchSubscriberByResourceRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchSubscriberByResourceResponse" name="searchSubscriberByResourceResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+    </wsdl:portType>
+
+
+    <wsdl:binding name="CM_SearchServicesSoapBinding" type="intf:SearchServices">
+
+
+        <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+
+        <wsdl:operation name="l9SearchAccountByResource">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9SearchAccountByResourceRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9SearchAccountByResourceResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9RetrieveOnlyAccountIdByResource">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9RetrieveOnlyAccountIdByResourceRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9RetrieveOnlyAccountIdByResourceResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetTcashBillProfile">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetTcashBillProfileRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetTcashBillProfileResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetSubInfoByCollAccount">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetSubInfoByCollAccountRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetSubInfoByCollAccountResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetAccAndCollInfo">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetAccAndCollInfoRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetAccAndCollInfoResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetSubInfoByPrimaryMSISDN">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetSubInfoByPrimaryMSISDNRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetSubInfoByPrimaryMSISDNResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchBillingArrangementByName">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchBillingArrangementByNameRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchBillingArrangementByNameResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchCustomerbyAccountBa">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchCustomerbyAccountBaRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchCustomerbyAccountBaResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByResource2">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchSubscriberByResource2Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchSubscriberByResource2Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l3GetPayChannelByResource">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l3GetPayChannelByResourceRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l3GetPayChannelByResourceResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountByName">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountByNameRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountByNameResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchPayChannel">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchPayChannelRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchPayChannelResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchCustomerById">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchCustomerByIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchCustomerByIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberBySubscrId">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchSubscriberBySubscrIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchSubscriberBySubscrIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchCustomerByName">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchCustomerByNameRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchCustomerByNameResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountByResource">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountByResourceRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountByResourceResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByName">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchSubscriberByNameRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchSubscriberByNameResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountById">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountByIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountByIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByResource1">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchSubscriberByResource1Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchSubscriberByResource1Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchSubscriberByResource">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchSubscriberByResourceRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchSubscriberByResourceResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+    </wsdl:binding>
+
+
+    <wsdl:service name="SearchServicesService">
+
+
+        <wsdl:port binding="intf:CM_SearchServicesSoapBinding" name="CM_SearchServices">
+
+
+            <wsdlsoap:address location="http://10.38.134.17:20001/awsi_cm9_flat/services/CM_SearchServices"/>
+
+
+        </wsdl:port>
+
+
+    </wsdl:service>
+
+
+</wsdl:definitions>

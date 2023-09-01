@@ -1,0 +1,3844 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://ws.api.interfaces.sessions.ar.amdocs" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://ws.api.interfaces.sessions.ar.amdocs" xmlns:intf="http://ws.api.interfaces.sessions.ar.amdocs" xmlns:tns2="http://datatypes.datalayer.ar.amdocs" xmlns:tns3="http://core.acmarch.amdocs" xmlns:tns4="http://webservices.fw.jf.amdocs" xmlns:tns5="http://v1.CommonHeader.awsi.amdocs.com" xmlns:tns6="http://error.general.ar.amdocs" xmlns:tns7="http://exceptions.acmarch.amdocs" xmlns:tns8="http://lang.java" xmlns:tns9="http://messageHandling.jutil.amdocs" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <wsdl:types>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://ws.api.interfaces.sessions.ar.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <element name="searchBackoutsByAccountId">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="fromDate" nillable="true" type="tns2:DateDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="toDate" nillable="true" type="tns2:DateDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchBackoutsByAccountIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchBackoutsByAccountIdReturn" nillable="true" type="tns2:BackoutDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="fault" type="tns6:ApplicationException"/>
+
+      <element name="searchPcnsByAccountId">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchPcnsByAccountIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchPcnsByAccountIdReturn" nillable="true" type="tns2:PayChannelPDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createWriteOff">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="writeOffDetailsScreen" nillable="true" type="tns2:WriteOffDetailsScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createWriteOffResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccounts">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountSearchScreen" nillable="true" type="tns2:AccountSearchScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchAccountsReturn" nillable="true" type="tns2:AccountSearchResultsScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBalance">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBalanceResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="getAccountBalanceReturn" nillable="true" type="tns2:AccountBalanceDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="findAccountById">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="findAccountByIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="findAccountByIdReturn" nillable="true" type="tns2:AccountResultsScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="fault1" type="tns6:ValidationException"/>
+
+      <element name="getAtbInfo">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAtbInfoReturn" nillable="true" type="tns2:AccountAtbDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoMultipleBuckets">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="bucketSize" nillable="true" type="tns2:LongDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="numBuckets" nillable="true" type="tns2:LongDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoMultipleBucketsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAtbInfoMultipleBucketsReturn" nillable="true" type="tns2:AccountAtbDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoCalendarMonths">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="numMonths" nillable="true" type="tns2:LongDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoCalendarMonthsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAtbInfoCalendarMonthsReturn" nillable="true" type="tns2:AccountAtbDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoWithCreationDate">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoWithCreationDateResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAtbInfoWithCreationDateReturn" nillable="true" type="tns2:AccountAtbDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoWithCreationDateCalendarMonths">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="numMonths" nillable="true" type="tns2:LongDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoWithCreationDateCalendarMonthsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAtbInfoWithCreationDateCalendarMonthsReturn" nillable="true" type="tns2:AccountAtbDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoWithCreationDateMultipleBuckets">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="bucketSize" nillable="true" type="tns2:LongDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="numBuckets" nillable="true" type="tns2:LongDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAtbInfoWithCreationDateMultipleBucketsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAtbInfoWithCreationDateMultipleBucketsReturn" nillable="true" type="tns2:AccountAtbDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountLockInfoByPaymentAndAccountId">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="paymentAccountIdInfoDt" nillable="true" type="tns2:PaymentAccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountLockInfoByPaymentAndAccountIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchAccountLockInfoByPaymentAndAccountIdReturn" nillable="true" type="tns2:AccountLockInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchByAccountIds">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="AccountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchByAccountIdsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchByAccountIdsReturn" nillable="true" type="tns2:AccountSearchResultsScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="updateAccountAnalyticsScores">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="score" nillable="true" type="tns2:AccountAnalyticsScrore"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="updateAccountAnalyticsScoresResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetAccountInfoByPRT">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountDetails" nillable="true" type="tns2:AR9AccMsisdn"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetAccountInfoByPRTResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetAccountInfoByPRTReturn" nillable="true" type="tns2:AR9GetAccountInfoByPrtResult"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetOpenInvoicesInfo">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountDetails" nillable="true" type="tns2:AR9AccMsisdn"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetOpenInvoicesInfoResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetOpenInvoicesInfoReturn" nillable="true" type="tns2:AR9GetOpenInvoicesInfoResult"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountLockInfo">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="paymentIdInfo" nillable="true" type="tns2:PaymentIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountLockInfoResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="searchAccountLockInfoReturn" nillable="true" type="tns2:AccountLockInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="findLastPayment">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="findLastPaymentResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="findLastPaymentReturn" nillable="true" type="tns2:LastPaymentDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchWriteOffs">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="paginationInfo" nillable="true" type="tns2:PaginationInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchWriteOffsResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchWriteOffsReturn" nillable="true" type="tns2:WriteOffSearchResultsScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="reverseWriteOff">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="writeOffIdInfo" nillable="true" type="tns2:WriteOffIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="writeOffReversalDetailsScreen" nillable="true" type="tns2:WriteOffReversalDetailsScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="reverseWriteOffResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="findWriteOffById">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="writeOffIdInfo" nillable="true" type="tns2:WriteOffIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="findWriteOffByIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="findWriteOffByIdReturn" nillable="true" type="tns2:WriteOffListItemScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountById">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfoDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="searchAccountByIdResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="searchAccountByIdReturn" nillable="true" type="tns2:AccountListItemScreenDt"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="fault2" type="tns6:EntityKeyNotFoundException"/>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://core.acmarch.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType abstract="true" name="AbstractDatatype">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://datatypes.datalayer.ar.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType abstract="true" name="Datatype">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="dummyField" type="xsd:short"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountIdInfoDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9GatewayPymInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9MSISDN" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9WoExcInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="cmAccountNumber" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="DateDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="date" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BackoutDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="backoutDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="backoutReasonCode" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType abstract="true" name="PkDatatype">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelPDt">
+
+        <complexContent>
+
+          <extension base="tns2:PkDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelId" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="WriteOffCustDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="GenericCustDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="l9DepositReasonCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9GrepariId" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="WriteOffDetailsScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffReason" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffCustDt" nillable="true" type="tns2:WriteOffCustDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="taxAmount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="memoText" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="genericCustDt" nillable="true" type="tns2:GenericCustDt"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="LockInfoDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountTimestamp" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountSearchScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountSearchFirstName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountSearchValues" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountSearchLastName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountSearchOptions" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PaginationInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="pageCount" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="pageNumber" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="maxResultsCount" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="pageSize" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="numberOfRows" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountListItemScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="l9LongBalance" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="be" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="documentType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="cmAccountNumber" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffStatus" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfoDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9BillDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="balanceUpdateDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="acctBalPolicy" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9BillCycle" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="currency" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="arBalance" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionIndUpdateDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PaginationResultInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="resultsCount" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="rowCount" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="totalCount" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="moreRows" type="xsd:short"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountSearchResultsScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="accountListItemsArray" nillable="true" type="tns2:AccountListItemScreenDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationResults" nillable="true" type="tns2:PaginationResultInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountBalanceDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="arBalance" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="unappliedAmount" type="xsd:double"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountDetailsScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="bankCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="documentType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="ccExpiryDate" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditCardType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="cmAccountNumber" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffStatus" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountStatus" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="arAccountSubType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="acctBalPolicy" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditCardNumber" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentMethod" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="bankAccountNumber" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="currency" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine4" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="arAccountType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="arBalance" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountResultsScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfoDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountDetailsScreen" nillable="true" type="tns2:AccountDetailsScreenDt"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountAtbDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="endDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="agedType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="description" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="agingCategory" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="bucketNumber" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="startDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="LongDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="value" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PartitionIdDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="partitionId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="periodKey" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PaymentAccountIdInfoDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="partitions" nillable="true" type="tns2:PartitionIdDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentId" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountLockInfoDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfoDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="cmAccountNumber" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountAnalyticsScrore">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="deliquencyScore" type="xsd:short"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountTimestamp" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="score2" type="xsd:short"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeoffScore" type="xsd:short"/>
+
+              <element maxOccurs="1" minOccurs="0" name="runSeq" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="score1" type="xsd:short"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AR9AccMsisdn">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9MSISDN" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AR9GetAccountInfoByPrtResult">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountStatus" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="prt" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="oldestInvDueDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="latestInvDueDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingCycle" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nextStepCL" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nextStepDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="totAmtdue" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="currentStepCL" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AR9InvoicesPerCycle">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billingAmt" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="cycleSeqNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="arBal" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="dueDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AR9GetOpenInvoicesInfoResult">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="prt" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="invoicesArray" nillable="true" type="tns2:AR9InvoicesPerCycle"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingCycle" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="totalOutStandingAmt" type="xsd:double"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PaymentIdInfoDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="partitions" nillable="true" type="tns2:PartitionIdDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentId" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="LastPaymentDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="WriteOffListItemScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffReason" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="reversalReason" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="reversalDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffStatus" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="WriteOffSearchResultsScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="writeOffListItemsArray" nillable="true" type="tns2:WriteOffListItemScreenDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paginationResults" nillable="true" type="tns2:PaginationResultInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="WriteOffIdInfoDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffId" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="WriteOffReversalDetailsScreenDt">
+
+        <complexContent>
+
+          <extension base="tns2:Datatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="amount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="reversalReason" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="writeOffCustDt" nillable="true" type="tns2:WriteOffCustDt"/>
+
+              <element maxOccurs="1" minOccurs="0" name="memoText" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="genericCustDt" nillable="true" type="tns2:GenericCustDt"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://v1.CommonHeader.awsi.amdocs.com" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType name="CommonHeader">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://webservices.fw.jf.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType name="JFWebServiceHeader">
+
+        <complexContent>
+
+          <extension base="tns5:CommonHeader">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="securedTicket" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://xml.apache.org/xml-soap" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+
+      <complexType name="Vector">
+
+        <sequence>
+
+          <element maxOccurs="unbounded" minOccurs="0" name="item" type="xsd:anyType"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://exceptions.acmarch.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="ACMErrorCategory">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="mCategory" nillable="true" type="xsd:string"/>
+
+        </sequence>
+
+      </complexType>
+
+      <complexType abstract="true" name="ACMException">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="lastFormattingMode" type="xsd:byte"/>
+
+          <element maxOccurs="1" minOccurs="0" name="attachedMessages" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mAttachedExceptions" nillable="true" type="apachesoap:Vector"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mCategory" nillable="true" type="tns7:ACMErrorCategory"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mSeverity" type="xsd:int"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedMessage" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mNestedException" nillable="true" type="tns8:Exception"/>
+
+          <element maxOccurs="unbounded" minOccurs="0" name="mErrorParamsArray" nillable="true" type="xsd:anyType"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedLogMessage" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mIsPublished" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mIsResubmitable" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="clientVisible" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mMsgRepository" nillable="true" type="tns9:MessageRepository"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedMode" type="xsd:byte"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://lang.java" xmlns="http://www.w3.org/2001/XMLSchema">
+
+  
+      <complexType name="Exception">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://messageHandling.jutil.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+     
+
+      <complexType abstract="true" name="MessageRepository">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="messageId" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="bundleName" nillable="true" type="xsd:string"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://error.general.ar.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType abstract="true" name="BaseException">
+
+        <complexContent>
+
+          <extension base="tns7:ACMException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ApplicationException">
+
+        <complexContent>
+
+          <extension base="tns6:BaseException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ValidationException">
+
+        <complexContent>
+
+          <extension base="tns6:ApplicationException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="EntityKeyNotFoundException">
+
+        <complexContent>
+
+          <extension base="tns6:ApplicationException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+  </wsdl:types>
+
+
+    <wsdl:message name="updateAccountAnalyticsScoresResponse">
+
+
+        <wsdl:part element="intf:updateAccountAnalyticsScoresResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountsResponse">
+
+
+        <wsdl:part element="intf:searchAccountsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBalanceResponse">
+
+
+        <wsdl:part element="intf:getAccountBalanceResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="findLastPaymentRequest">
+
+
+        <wsdl:part element="intf:findLastPayment" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="EntityKeyNotFoundException">
+
+
+        <wsdl:part element="intf:fault2" name="fault">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchPcnsByAccountIdRequest">
+
+
+        <wsdl:part element="intf:searchPcnsByAccountId" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountLockInfoByPaymentAndAccountIdRequest">
+
+
+        <wsdl:part element="intf:searchAccountLockInfoByPaymentAndAccountId" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBalanceRequest">
+
+
+        <wsdl:part element="intf:getAccountBalance" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountLockInfoRequest">
+
+
+        <wsdl:part element="intf:searchAccountLockInfo" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoResponse">
+
+
+        <wsdl:part element="intf:getAtbInfoResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoWithCreationDateResponse">
+
+
+        <wsdl:part element="intf:getAtbInfoWithCreationDateResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="reverseWriteOffRequest">
+
+
+        <wsdl:part element="intf:reverseWriteOff" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoWithCreationDateCalendarMonthsRequest">
+
+
+        <wsdl:part element="intf:getAtbInfoWithCreationDateCalendarMonths" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoMultipleBucketsResponse">
+
+
+        <wsdl:part element="intf:getAtbInfoMultipleBucketsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="findLastPaymentResponse">
+
+
+        <wsdl:part element="intf:findLastPaymentResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchBackoutsByAccountIdRequest">
+
+
+        <wsdl:part element="intf:searchBackoutsByAccountId" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoWithCreationDateCalendarMonthsResponse">
+
+
+        <wsdl:part element="intf:getAtbInfoWithCreationDateCalendarMonthsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchBackoutsByAccountIdResponse">
+
+
+        <wsdl:part element="intf:searchBackoutsByAccountIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchByAccountIdsResponse">
+
+
+        <wsdl:part element="intf:searchByAccountIdsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoWithCreationDateRequest">
+
+
+        <wsdl:part element="intf:getAtbInfoWithCreationDate" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetOpenInvoicesInfoRequest">
+
+
+        <wsdl:part element="intf:l9GetOpenInvoicesInfo" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createWriteOffResponse">
+
+
+        <wsdl:part element="intf:createWriteOffResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="findAccountByIdRequest">
+
+
+        <wsdl:part element="intf:findAccountById" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="findAccountByIdResponse">
+
+
+        <wsdl:part element="intf:findAccountByIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchPcnsByAccountIdResponse">
+
+
+        <wsdl:part element="intf:searchPcnsByAccountIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByIdRequest">
+
+
+        <wsdl:part element="intf:searchAccountById" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="ValidationException">
+
+
+        <wsdl:part element="intf:fault1" name="fault">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoCalendarMonthsResponse">
+
+
+        <wsdl:part element="intf:getAtbInfoCalendarMonthsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchByAccountIdsRequest">
+
+
+        <wsdl:part element="intf:searchByAccountIds" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountLockInfoByPaymentAndAccountIdResponse">
+
+
+        <wsdl:part element="intf:searchAccountLockInfoByPaymentAndAccountIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetOpenInvoicesInfoResponse">
+
+
+        <wsdl:part element="intf:l9GetOpenInvoicesInfoResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoRequest">
+
+
+        <wsdl:part element="intf:getAtbInfo" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetAccountInfoByPRTResponse">
+
+
+        <wsdl:part element="intf:l9GetAccountInfoByPRTResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoCalendarMonthsRequest">
+
+
+        <wsdl:part element="intf:getAtbInfoCalendarMonths" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchWriteOffsResponse">
+
+
+        <wsdl:part element="intf:searchWriteOffsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountLockInfoResponse">
+
+
+        <wsdl:part element="intf:searchAccountLockInfoResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoWithCreationDateMultipleBucketsResponse">
+
+
+        <wsdl:part element="intf:getAtbInfoWithCreationDateMultipleBucketsResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="updateAccountAnalyticsScoresRequest">
+
+
+        <wsdl:part element="intf:updateAccountAnalyticsScores" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetAccountInfoByPRTRequest">
+
+
+        <wsdl:part element="intf:l9GetAccountInfoByPRT" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="findWriteOffByIdResponse">
+
+
+        <wsdl:part element="intf:findWriteOffByIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="findWriteOffByIdRequest">
+
+
+        <wsdl:part element="intf:findWriteOffById" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createWriteOffRequest">
+
+
+        <wsdl:part element="intf:createWriteOff" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="ApplicationException">
+
+
+        <wsdl:part element="intf:fault" name="fault">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchWriteOffsRequest">
+
+
+        <wsdl:part element="intf:searchWriteOffs" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="reverseWriteOffResponse">
+
+
+        <wsdl:part element="intf:reverseWriteOffResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoMultipleBucketsRequest">
+
+
+        <wsdl:part element="intf:getAtbInfoMultipleBuckets" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAtbInfoWithCreationDateMultipleBucketsRequest">
+
+
+        <wsdl:part element="intf:getAtbInfoWithCreationDateMultipleBuckets" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountByIdResponse">
+
+
+        <wsdl:part element="intf:searchAccountByIdResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="searchAccountsRequest">
+
+
+        <wsdl:part element="intf:searchAccounts" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:portType name="ARBIRAccountServices">
+
+
+        <wsdl:operation name="searchBackoutsByAccountId">
+
+
+            <wsdl:input message="intf:searchBackoutsByAccountIdRequest" name="searchBackoutsByAccountIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchBackoutsByAccountIdResponse" name="searchBackoutsByAccountIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchPcnsByAccountId">
+
+
+            <wsdl:input message="intf:searchPcnsByAccountIdRequest" name="searchPcnsByAccountIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchPcnsByAccountIdResponse" name="searchPcnsByAccountIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createWriteOff">
+
+
+            <wsdl:input message="intf:createWriteOffRequest" name="createWriteOffRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createWriteOffResponse" name="createWriteOffResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccounts">
+
+
+            <wsdl:input message="intf:searchAccountsRequest" name="searchAccountsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountsResponse" name="searchAccountsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBalance">
+
+
+            <wsdl:input message="intf:getAccountBalanceRequest" name="getAccountBalanceRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountBalanceResponse" name="getAccountBalanceResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="findAccountById">
+
+
+            <wsdl:input message="intf:findAccountByIdRequest" name="findAccountByIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:findAccountByIdResponse" name="findAccountByIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ValidationException" name="ValidationException">
+
+
+          </wsdl:fault>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfo">
+
+
+            <wsdl:input message="intf:getAtbInfoRequest" name="getAtbInfoRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAtbInfoResponse" name="getAtbInfoResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoMultipleBuckets">
+
+
+            <wsdl:input message="intf:getAtbInfoMultipleBucketsRequest" name="getAtbInfoMultipleBucketsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAtbInfoMultipleBucketsResponse" name="getAtbInfoMultipleBucketsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoCalendarMonths">
+
+
+            <wsdl:input message="intf:getAtbInfoCalendarMonthsRequest" name="getAtbInfoCalendarMonthsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAtbInfoCalendarMonthsResponse" name="getAtbInfoCalendarMonthsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoWithCreationDate">
+
+
+            <wsdl:input message="intf:getAtbInfoWithCreationDateRequest" name="getAtbInfoWithCreationDateRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAtbInfoWithCreationDateResponse" name="getAtbInfoWithCreationDateResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoWithCreationDateCalendarMonths">
+
+
+            <wsdl:input message="intf:getAtbInfoWithCreationDateCalendarMonthsRequest" name="getAtbInfoWithCreationDateCalendarMonthsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAtbInfoWithCreationDateCalendarMonthsResponse" name="getAtbInfoWithCreationDateCalendarMonthsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoWithCreationDateMultipleBuckets">
+
+
+            <wsdl:input message="intf:getAtbInfoWithCreationDateMultipleBucketsRequest" name="getAtbInfoWithCreationDateMultipleBucketsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAtbInfoWithCreationDateMultipleBucketsResponse" name="getAtbInfoWithCreationDateMultipleBucketsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountLockInfoByPaymentAndAccountId">
+
+
+            <wsdl:input message="intf:searchAccountLockInfoByPaymentAndAccountIdRequest" name="searchAccountLockInfoByPaymentAndAccountIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountLockInfoByPaymentAndAccountIdResponse" name="searchAccountLockInfoByPaymentAndAccountIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchByAccountIds">
+
+
+            <wsdl:input message="intf:searchByAccountIdsRequest" name="searchByAccountIdsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchByAccountIdsResponse" name="searchByAccountIdsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="updateAccountAnalyticsScores">
+
+
+            <wsdl:input message="intf:updateAccountAnalyticsScoresRequest" name="updateAccountAnalyticsScoresRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:updateAccountAnalyticsScoresResponse" name="updateAccountAnalyticsScoresResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetAccountInfoByPRT">
+
+
+            <wsdl:input message="intf:l9GetAccountInfoByPRTRequest" name="l9GetAccountInfoByPRTRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetAccountInfoByPRTResponse" name="l9GetAccountInfoByPRTResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetOpenInvoicesInfo">
+
+
+            <wsdl:input message="intf:l9GetOpenInvoicesInfoRequest" name="l9GetOpenInvoicesInfoRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetOpenInvoicesInfoResponse" name="l9GetOpenInvoicesInfoResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountLockInfo">
+
+
+            <wsdl:input message="intf:searchAccountLockInfoRequest" name="searchAccountLockInfoRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountLockInfoResponse" name="searchAccountLockInfoResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="findLastPayment">
+
+
+            <wsdl:input message="intf:findLastPaymentRequest" name="findLastPaymentRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:findLastPaymentResponse" name="findLastPaymentResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchWriteOffs">
+
+
+            <wsdl:input message="intf:searchWriteOffsRequest" name="searchWriteOffsRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchWriteOffsResponse" name="searchWriteOffsResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="reverseWriteOff">
+
+
+            <wsdl:input message="intf:reverseWriteOffRequest" name="reverseWriteOffRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:reverseWriteOffResponse" name="reverseWriteOffResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="findWriteOffById">
+
+
+            <wsdl:input message="intf:findWriteOffByIdRequest" name="findWriteOffByIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:findWriteOffByIdResponse" name="findWriteOffByIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountById">
+
+
+            <wsdl:input message="intf:searchAccountByIdRequest" name="searchAccountByIdRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:searchAccountByIdResponse" name="searchAccountByIdResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:EntityKeyNotFoundException" name="EntityKeyNotFoundException">
+
+
+          </wsdl:fault>
+
+
+            <wsdl:fault message="intf:ApplicationException" name="ApplicationException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+    </wsdl:portType>
+
+
+    <wsdl:binding name="AR_ARBIRAccountServicesSoapBinding" type="intf:ARBIRAccountServices">
+
+
+        <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+
+        <wsdl:operation name="searchBackoutsByAccountId">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchBackoutsByAccountIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchBackoutsByAccountIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchPcnsByAccountId">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchPcnsByAccountIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchPcnsByAccountIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createWriteOff">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createWriteOffRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createWriteOffResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccounts">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBalance">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountBalanceRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountBalanceResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="findAccountById">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="findAccountByIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="findAccountByIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ValidationException">
+
+
+                <wsdlsoap:fault name="ValidationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfo">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAtbInfoRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAtbInfoResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoMultipleBuckets">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAtbInfoMultipleBucketsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAtbInfoMultipleBucketsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoCalendarMonths">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAtbInfoCalendarMonthsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAtbInfoCalendarMonthsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoWithCreationDate">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAtbInfoWithCreationDateRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAtbInfoWithCreationDateResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoWithCreationDateCalendarMonths">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAtbInfoWithCreationDateCalendarMonthsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAtbInfoWithCreationDateCalendarMonthsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAtbInfoWithCreationDateMultipleBuckets">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAtbInfoWithCreationDateMultipleBucketsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAtbInfoWithCreationDateMultipleBucketsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountLockInfoByPaymentAndAccountId">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountLockInfoByPaymentAndAccountIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountLockInfoByPaymentAndAccountIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchByAccountIds">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchByAccountIdsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchByAccountIdsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="updateAccountAnalyticsScores">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="updateAccountAnalyticsScoresRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="updateAccountAnalyticsScoresResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetAccountInfoByPRT">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetAccountInfoByPRTRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetAccountInfoByPRTResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetOpenInvoicesInfo">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetOpenInvoicesInfoRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetOpenInvoicesInfoResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountLockInfo">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountLockInfoRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountLockInfoResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="findLastPayment">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="findLastPaymentRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="findLastPaymentResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchWriteOffs">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchWriteOffsRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchWriteOffsResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="reverseWriteOff">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="reverseWriteOffRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="reverseWriteOffResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="findWriteOffById">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="findWriteOffByIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="findWriteOffByIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="searchAccountById">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="searchAccountByIdRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="searchAccountByIdResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="EntityKeyNotFoundException">
+
+
+                <wsdlsoap:fault name="EntityKeyNotFoundException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+            <wsdl:fault name="ApplicationException">
+
+
+                <wsdlsoap:fault name="ApplicationException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+    </wsdl:binding>
+
+
+    <wsdl:service name="ARBIRAccountServicesService">
+
+
+        <wsdl:port binding="intf:AR_ARBIRAccountServicesSoapBinding" name="AR_ARBIRAccountServices">
+
+
+            <wsdlsoap:address location="http://10.38.134.17:20001/awsi_ar9_flat/services/AR_ARBIRAccountServices"/>
+
+
+        </wsdl:port>
+
+
+    </wsdl:service>
+
+
+</wsdl:definitions>

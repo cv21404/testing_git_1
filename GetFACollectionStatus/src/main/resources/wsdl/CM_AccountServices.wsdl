@@ -1,0 +1,3764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns:intf="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns:tns10="http://datatypes.gen3g.amdocs" xmlns:tns2="http://datatypes.csm3g.amdocs" xmlns:tns3="http://core.acmarch.amdocs" xmlns:tns4="http://webservices.fw.jf.amdocs" xmlns:tns5="http://v1.CommonHeader.awsi.amdocs.com" xmlns:tns6="http://exceptions.csm3g.amdocs" xmlns:tns7="http://exceptions.acmarch.amdocs" xmlns:tns8="http://lang.java" xmlns:tns9="http://messageHandling.jutil.amdocs" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+<!--WSDL created by << AWSI >> 10.0 build 13 & Apache Axis 1.4 Apr 22, 2006 (06:55:48 PDT).
+Built on Fri Jan 10 15:19:10 IST 2020-->
+
+  <wsdl:types>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://ws.api.interfaces.sessions.csm3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <element name="getAccountProductsNotInCl">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountProductsNotInClRequestInfo" nillable="true" type="tns2:AccountProductsNotInClRequestInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountProductsNotInClResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="getAccountProductsNotInClReturn" nillable="true" type="tns2:AccountProductsNotInClResponseInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="fault" type="tns6:CMException"/>
+
+      <element name="l9GetAccResponsibilityType">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountId" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="l9GetAccResponsibilityTypeResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="l9GetAccResponsibilityTypeReturn" nillable="true" type="tns2:CM9AccountResponsibilityType"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBillingArrangementList">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBillingArrangementListResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAccountBillingArrangementListReturn" nillable="true" type="tns2:BillingArrangementHeader"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBillingArrangementList1">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="maskInfo" nillable="true" type="tns10:MaskInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBillingArrangementList1Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="getAccountBillingArrangementList1Return" nillable="true" type="tns2:BillingArrangementHeader"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="updateAccount">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="updateAccountInput" nillable="true" type="tns2:UpdateAccountInputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="updateAccountResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="updateAccountReturn" nillable="true" type="tns2:UpdateAccountOutputInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount3">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount3Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount3Return" nillable="true" type="tns2:AccountBaIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount4">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelPaymentCategoryInfo" nillable="true" type="tns2:PayChannelPaymentCategoryInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelDescriptionInfo" nillable="true" type="tns2:PayChannelDescriptionInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelPaymentMethodInfo" nillable="true" type="tns2:PayChannelPaymentMethodInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount4Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount4Return" nillable="true" type="tns2:AccountBaPcnIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount2">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount2Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount2Return" nillable="true" type="tns2:AccountBaIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount1">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountCollectionFixInfo" nillable="true" type="tns2:AccountCollectionFixInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountCollectionDateInfo" nillable="true" type="tns2:AccountCollectionDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount1Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount1Return" nillable="true" type="tns2:AccountBaIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelIdInfo" nillable="true" type="tns2:PayChannelIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelPaymentCategoryInfo" nillable="true" type="tns2:PayChannelPaymentCategoryInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelDescriptionInfo" nillable="true" type="tns2:PayChannelDescriptionInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelPaymentMethodInfo" nillable="true" type="tns2:PayChannelPaymentMethodInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccountResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccountReturn" nillable="true" type="tns2:AccountBaPcnIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount8">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountCollectionFixInfo" nillable="true" type="tns2:AccountCollectionFixInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountCollectionDateInfo" nillable="true" type="tns2:AccountCollectionDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount8Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount8Return" nillable="true" type="tns2:AccountIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount7">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount7Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount7Return" nillable="true" type="tns2:AccountIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount5">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelIdInfo" nillable="true" type="tns2:PayChannelIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="billingArrangementAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelPaymentCategoryInfo" nillable="true" type="tns2:PayChannelPaymentCategoryInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelDescriptionInfo" nillable="true" type="tns2:PayChannelDescriptionInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="payChannelPaymentMethodInfo" nillable="true" type="tns2:PayChannelPaymentMethodInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountCollectionFixInfo" nillable="true" type="tns2:AccountCollectionFixInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountCollectionDateInfo" nillable="true" type="tns2:AccountCollectionDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount5Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount5Return" nillable="true" type="tns2:AccountBaPcnIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount6">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountExternalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountNameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            <element maxOccurs="unbounded" minOccurs="0" name="accountAddressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityDateInfo" nillable="true" type="tns2:ActivityDateInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="createNewAccount6Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="createNewAccount6Return" nillable="true" type="tns2:AccountIdsInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="changeAccountingManagementInfo">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="changeAccountingManagementInfoResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountHeader1">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="maskInfo" nillable="true" type="tns10:MaskInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountHeader1Response">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="getAccountHeader1Return" nillable="true" type="tns2:AccountHeader"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountHeader">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountHeaderResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="getAccountHeaderReturn" nillable="true" type="tns2:AccountHeader"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBillingArrangementListSize">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+      <element name="getAccountBillingArrangementListSizeResponse">
+
+        <complexType>
+
+          <sequence>
+
+            <element maxOccurs="1" minOccurs="0" name="getAccountBillingArrangementListSizeReturn" nillable="true" type="tns2:EntityListCount"/>
+
+            <element maxOccurs="1" minOccurs="0" name="_awsi_header" nillable="true" type="tns4:JFWebServiceHeader"/>
+
+          </sequence>
+
+        </complexType>
+
+      </element>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://core.acmarch.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType abstract="true" name="AbstractDatatype">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://datatypes.csm3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="AccountIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountProductsNotInClRequestInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountProductsNotInClResponseInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" nillable="true" type="tns2:AccountIdInfo"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="lobNotInClArray" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CM9AccountResponsibilityType">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountID" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="responsibilityType" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementStatusInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="statusDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementStatus" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="openDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AddressInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="validityCode" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressUpdateType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement10" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement11" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement12" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement13" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement14" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement15" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressLine4" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="expirationDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="verificationInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement5" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement4" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="sinceDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement7" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement6" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement9" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressElement8" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="effectiveDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BusinessEntityIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="businessEntityId" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementNumberInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountNo" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="NameInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameLine2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement10" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameUpdateType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement9" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement5" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement6" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement7" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement8" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement1" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement2" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="effectiveDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement3" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="expirationDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameElement4" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AddressNameLinkInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="linkType" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="NameAddressInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="addressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameInfo" nillable="true" type="tns2:NameInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressNameLinkInfo" nillable="true" type="tns2:AddressNameLinkInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9amid" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9amname" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ExternalIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="externalId" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementBillInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billProductionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l3BillFormat" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="itemizedTaxIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billProductionFrequency" type="xsd:short"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementGeneralInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="lastUpdateDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementHeader">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementStatusInfo" nillable="true" type="tns2:BillingArrangementStatusInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="addressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementBusinessEntityIdInfo" nillable="true" type="tns2:BusinessEntityIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementNumberInfo" nillable="true" type="tns2:BillingArrangementNumberInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9AmName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="nameAddressInfoListArray" nillable="true" type="tns2:NameAddressInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementIdInfo" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameInfo" nillable="true" type="tns2:NameInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9PrimaryMsisdn" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementBillInfo" nillable="true" type="tns2:BillingArrangementBillInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementGeneralInfo" nillable="true" type="tns2:BillingArrangementGeneralInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountingManagementInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="l9LargeInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountingBalancePolicy" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="documentType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9AmName" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9AmId" type="xsd:long"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9CorporateRegion" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="EnclosedMassActivityInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="loadInd" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="LockInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="lastUpdateStamp" type="xsd:short"/>
+
+              <element maxOccurs="1" minOccurs="0" name="lastUpdateDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ParameterList">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="paramValueArray" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paramName" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="OfferActivityInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="offerInstanceID" type="xsd:long"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="parameterListArray" nillable="true" type="tns2:ParameterList"/>
+
+              <element maxOccurs="1" minOccurs="0" name="isMovedOffer" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="EnclosedClientInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="messageLogId" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="logicalDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CustomerActivityInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="activityCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityOriginator" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="movedActivity" type="xsd:byte"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="parameterListArray" nillable="true" type="tns2:ParameterList"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityReasonCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityPcn" type="xsd:long"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CMDBEntityLockingInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="entityId" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="tableName" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ActivityInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="l3ActivityDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="waiveIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="enclosedMassActivityInfo" nillable="true" type="tns2:EnclosedMassActivityInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityReason" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="generalFieldString" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="distributionType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityFee" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="generalFieldNum" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="userText" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9TransactionId" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="waiveReason" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l9ChannelCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="lockInfo" nillable="true" type="tns2:LockInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="dummyInd" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityId" type="xsd:int"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="offerActivityInfoArray" nillable="true" type="tns2:OfferActivityInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="enclosedClientInfo" nillable="true" type="tns2:EnclosedClientInfo"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="customerActivityInfoArray" nillable="true" type="tns2:CustomerActivityInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityOrigin" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="majorActivityCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="cmDbEntityLockingArrayArray" nillable="true" type="tns2:CMDBEntityLockingInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityPcn" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="UpdateNameAddressInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="addressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameInfo" nillable="true" type="tns2:NameInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="UpdateAccountInputInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="updateAccountReturnMaskInfo" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="activityInfo" nillable="true" type="tns2:ActivityInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="updateNameAddressInfo" nillable="true" type="tns2:UpdateNameAddressInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="UpdateAccountOutputInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CustomerIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="customerNo" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountBillingInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billingCurrency" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="taxExemptionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="taxExemptionDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="ActivityDateInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="activityDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountIdsInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountId" nillable="true" type="tns2:AccountIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalId" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="BillingArrangementIdsInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementId" nillable="true" type="tns2:BillingArrangementIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalId" nillable="true" type="tns2:ExternalIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountBaIdsInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountIdsInfo" nillable="true" type="tns2:AccountIdsInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementIdsInfo" nillable="true" type="tns2:BillingArrangementIdsInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelPaymentCategoryInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentCategory" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelDescriptionInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="description" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelPaymentMethodInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="bankCode" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditCardExpirationDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="recurringFrequency" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditCardNo" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="recurringAmount" type="xsd:double"/>
+
+              <element maxOccurs="1" minOccurs="0" name="recurringFrequencyValue" type="xsd:short"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentMeansOwnerDetails" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="bankAccountNo" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="creditCardType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="bankAccountType" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="pin" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="bankBranchNo" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="paymentMethod" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="issueDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelId" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PayChannelIdsInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="externalId" nillable="true" type="tns2:ExternalIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelId" nillable="true" type="tns2:PayChannelIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountBaPcnIdsInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="accountIdsInfo" nillable="true" type="tns2:AccountIdsInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="billingArrangementIdsInfo" nillable="true" type="tns2:BillingArrangementIdsInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="payChannelIdsInfo" nillable="true" type="tns2:PayChannelIdsInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountCollectionFixInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionFixPolicy" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionFixCsrCd" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionPermanentWaiveInd" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountCollectionDateInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionStartDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionInd" type="xsd:byte"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountGeneralInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="lastUpdateDate" nillable="true" type="xsd:dateTime"/>
+
+              <element maxOccurs="1" minOccurs="0" name="openDate" nillable="true" type="xsd:dateTime"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="PunishmentLevelInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="punishmentLevel" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountCollectionInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="suspensionType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountCollectionFixInfo" nillable="true" type="tns2:AccountCollectionFixInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="collectionStatus" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountCollectionDateInfo" nillable="true" type="tns2:AccountCollectionDateInfo"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="punishmentLevelsArray" nillable="true" type="tns2:PunishmentLevelInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="fullSuspensionIndicator" type="xsd:byte"/>
+
+              <element maxOccurs="1" minOccurs="0" name="l3SuspensionRsn" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="AccountHeader">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="addressInfo" nillable="true" type="tns2:AddressInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountIdInfo" nillable="true" type="tns2:AccountIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="customerIdInfo" nillable="true" type="tns2:CustomerIdInfo"/>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="nameAddressInfoListArray" nillable="true" type="tns2:NameAddressInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="nameInfo" nillable="true" type="tns2:NameInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountGeneralInfo" nillable="true" type="tns2:AccountGeneralInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountBusinessEntityIdInfo" nillable="true" type="tns2:BusinessEntityIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="externalIdInfo" nillable="true" type="tns2:ExternalIdInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountingManagementInfo" nillable="true" type="tns2:AccountingManagementInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountBillingInfo" nillable="true" type="tns2:AccountBillingInfo"/>
+
+              <element maxOccurs="1" minOccurs="0" name="accountCollectionInfo" nillable="true" type="tns2:AccountCollectionInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="EntityIdInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="entityType" nillable="true" type="xsd:string"/>
+
+              <element maxOccurs="1" minOccurs="0" name="entityId" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="EntityListCount">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="count" type="xsd:int"/>
+
+              <element maxOccurs="1" minOccurs="0" name="entityIdInfo" nillable="true" type="tns2:EntityIdInfo"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://v1.CommonHeader.awsi.amdocs.com" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      <complexType name="CommonHeader">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://webservices.fw.jf.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+
+      <complexType name="JFWebServiceHeader">
+
+        <complexContent>
+
+          <extension base="tns5:CommonHeader">
+
+            <sequence>
+
+              <element maxOccurs="1" minOccurs="0" name="securedTicket" nillable="true" type="xsd:string"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://xml.apache.org/xml-soap" xmlns="http://www.w3.org/2001/XMLSchema">
+
+   
+
+      <complexType name="Vector">
+
+        <sequence>
+
+          <element maxOccurs="unbounded" minOccurs="0" name="item" type="xsd:anyType"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://exceptions.acmarch.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+      
+
+      <complexType name="ACMErrorCategory">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="mCategory" nillable="true" type="xsd:string"/>
+
+        </sequence>
+
+      </complexType>
+
+      <complexType abstract="true" name="ACMException">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="lastFormattingMode" type="xsd:byte"/>
+
+          <element maxOccurs="1" minOccurs="0" name="attachedMessages" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mAttachedExceptions" nillable="true" type="apachesoap:Vector"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mCategory" nillable="true" type="tns7:ACMErrorCategory"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mSeverity" type="xsd:int"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedMessage" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mNestedException" nillable="true" type="tns8:Exception"/>
+
+          <element maxOccurs="unbounded" minOccurs="0" name="mErrorParamsArray" nillable="true" type="xsd:anyType"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedLogMessage" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mIsPublished" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mIsResubmitable" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="clientVisible" type="xsd:boolean"/>
+
+          <element maxOccurs="1" minOccurs="0" name="mMsgRepository" nillable="true" type="tns9:MessageRepository"/>
+
+          <element maxOccurs="1" minOccurs="0" name="formattedMode" type="xsd:byte"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://lang.java" xmlns="http://www.w3.org/2001/XMLSchema">
+
+     
+
+      <complexType name="Exception">
+
+        <sequence/>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://messageHandling.jutil.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+     
+
+      <complexType abstract="true" name="MessageRepository">
+
+        <sequence>
+
+          <element maxOccurs="1" minOccurs="0" name="messageId" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="bundleName" nillable="true" type="xsd:string"/>
+
+          <element maxOccurs="1" minOccurs="0" name="applicationName" nillable="true" type="xsd:string"/>
+
+        </sequence>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://exceptions.csm3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+    
+
+      <complexType name="ValidateException">
+
+        <complexContent>
+
+          <extension base="tns7:ACMException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+      <complexType name="CMException">
+
+        <complexContent>
+
+          <extension base="tns6:ValidateException">
+
+            <sequence/>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+    <schema elementFormDefault="qualified" targetNamespace="http://datatypes.gen3g.amdocs" xmlns="http://www.w3.org/2001/XMLSchema">
+
+     
+
+      <complexType name="MaskInfo">
+
+        <complexContent>
+
+          <extension base="tns3:AbstractDatatype">
+
+            <sequence>
+
+              <element maxOccurs="unbounded" minOccurs="0" name="maskArray" type="xsd:int"/>
+
+            </sequence>
+
+          </extension>
+
+        </complexContent>
+
+      </complexType>
+
+    </schema>
+
+  </wsdl:types>
+
+
+    <wsdl:message name="getAccountProductsNotInClRequest">
+
+
+        <wsdl:part element="intf:getAccountProductsNotInCl" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="updateAccountResponse">
+
+
+        <wsdl:part element="intf:updateAccountResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBillingArrangementListSizeResponse">
+
+
+        <wsdl:part element="intf:getAccountBillingArrangementListSizeResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="changeAccountingManagementInfoResponse">
+
+
+        <wsdl:part element="intf:changeAccountingManagementInfoResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountHeader1Request">
+
+
+        <wsdl:part element="intf:getAccountHeader1" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetAccResponsibilityTypeResponse">
+
+
+        <wsdl:part element="intf:l9GetAccResponsibilityTypeResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="l9GetAccResponsibilityTypeRequest">
+
+
+        <wsdl:part element="intf:l9GetAccResponsibilityType" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="updateAccountRequest">
+
+
+        <wsdl:part element="intf:updateAccount" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountProductsNotInClResponse">
+
+
+        <wsdl:part element="intf:getAccountProductsNotInClResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="CMException">
+
+
+        <wsdl:part element="intf:fault" name="fault">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBillingArrangementList1Response">
+
+
+        <wsdl:part element="intf:getAccountBillingArrangementList1Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount3Response">
+
+
+        <wsdl:part element="intf:createNewAccount3Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount1Response">
+
+
+        <wsdl:part element="intf:createNewAccount1Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccountResponse">
+
+
+        <wsdl:part element="intf:createNewAccountResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBillingArrangementListResponse">
+
+
+        <wsdl:part element="intf:getAccountBillingArrangementListResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount2Response">
+
+
+        <wsdl:part element="intf:createNewAccount2Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount8Response">
+
+
+        <wsdl:part element="intf:createNewAccount8Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount7Response">
+
+
+        <wsdl:part element="intf:createNewAccount7Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBillingArrangementListSizeRequest">
+
+
+        <wsdl:part element="intf:getAccountBillingArrangementListSize" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount7Request">
+
+
+        <wsdl:part element="intf:createNewAccount7" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount5Request">
+
+
+        <wsdl:part element="intf:createNewAccount5" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount3Request">
+
+
+        <wsdl:part element="intf:createNewAccount3" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount4Request">
+
+
+        <wsdl:part element="intf:createNewAccount4" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount2Request">
+
+
+        <wsdl:part element="intf:createNewAccount2" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount1Request">
+
+
+        <wsdl:part element="intf:createNewAccount1" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount6Response">
+
+
+        <wsdl:part element="intf:createNewAccount6Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount6Request">
+
+
+        <wsdl:part element="intf:createNewAccount6" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBillingArrangementList1Request">
+
+
+        <wsdl:part element="intf:getAccountBillingArrangementList1" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount8Request">
+
+
+        <wsdl:part element="intf:createNewAccount8" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountBillingArrangementListRequest">
+
+
+        <wsdl:part element="intf:getAccountBillingArrangementList" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount5Response">
+
+
+        <wsdl:part element="intf:createNewAccount5Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccount4Response">
+
+
+        <wsdl:part element="intf:createNewAccount4Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="createNewAccountRequest">
+
+
+        <wsdl:part element="intf:createNewAccount" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountHeaderRequest">
+
+
+        <wsdl:part element="intf:getAccountHeader" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="changeAccountingManagementInfoRequest">
+
+
+        <wsdl:part element="intf:changeAccountingManagementInfo" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountHeaderResponse">
+
+
+        <wsdl:part element="intf:getAccountHeaderResponse" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:message name="getAccountHeader1Response">
+
+
+        <wsdl:part element="intf:getAccountHeader1Response" name="parameters">
+
+
+        </wsdl:part>
+
+
+    </wsdl:message>
+
+
+    <wsdl:portType name="AccountServices">
+
+
+        <wsdl:operation name="getAccountProductsNotInCl">
+
+
+            <wsdl:input message="intf:getAccountProductsNotInClRequest" name="getAccountProductsNotInClRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountProductsNotInClResponse" name="getAccountProductsNotInClResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetAccResponsibilityType">
+
+
+            <wsdl:input message="intf:l9GetAccResponsibilityTypeRequest" name="l9GetAccResponsibilityTypeRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:l9GetAccResponsibilityTypeResponse" name="l9GetAccResponsibilityTypeResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBillingArrangementList">
+
+
+            <wsdl:input message="intf:getAccountBillingArrangementListRequest" name="getAccountBillingArrangementListRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountBillingArrangementListResponse" name="getAccountBillingArrangementListResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBillingArrangementList1">
+
+
+            <wsdl:input message="intf:getAccountBillingArrangementList1Request" name="getAccountBillingArrangementList1Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountBillingArrangementList1Response" name="getAccountBillingArrangementList1Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="updateAccount">
+
+
+            <wsdl:input message="intf:updateAccountRequest" name="updateAccountRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:updateAccountResponse" name="updateAccountResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount3">
+
+
+            <wsdl:input message="intf:createNewAccount3Request" name="createNewAccount3Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount3Response" name="createNewAccount3Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount4">
+
+
+            <wsdl:input message="intf:createNewAccount4Request" name="createNewAccount4Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount4Response" name="createNewAccount4Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount2">
+
+
+            <wsdl:input message="intf:createNewAccount2Request" name="createNewAccount2Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount2Response" name="createNewAccount2Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount1">
+
+
+            <wsdl:input message="intf:createNewAccount1Request" name="createNewAccount1Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount1Response" name="createNewAccount1Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount">
+
+
+            <wsdl:input message="intf:createNewAccountRequest" name="createNewAccountRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccountResponse" name="createNewAccountResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount8">
+
+
+            <wsdl:input message="intf:createNewAccount8Request" name="createNewAccount8Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount8Response" name="createNewAccount8Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount7">
+
+
+            <wsdl:input message="intf:createNewAccount7Request" name="createNewAccount7Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount7Response" name="createNewAccount7Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount5">
+
+
+            <wsdl:input message="intf:createNewAccount5Request" name="createNewAccount5Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount5Response" name="createNewAccount5Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount6">
+
+
+            <wsdl:input message="intf:createNewAccount6Request" name="createNewAccount6Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:createNewAccount6Response" name="createNewAccount6Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="changeAccountingManagementInfo">
+
+
+            <wsdl:input message="intf:changeAccountingManagementInfoRequest" name="changeAccountingManagementInfoRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:changeAccountingManagementInfoResponse" name="changeAccountingManagementInfoResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountHeader1">
+
+
+            <wsdl:input message="intf:getAccountHeader1Request" name="getAccountHeader1Request">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountHeader1Response" name="getAccountHeader1Response">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountHeader">
+
+
+            <wsdl:input message="intf:getAccountHeaderRequest" name="getAccountHeaderRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountHeaderResponse" name="getAccountHeaderResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBillingArrangementListSize">
+
+
+            <wsdl:input message="intf:getAccountBillingArrangementListSizeRequest" name="getAccountBillingArrangementListSizeRequest">
+
+
+          </wsdl:input>
+
+
+            <wsdl:output message="intf:getAccountBillingArrangementListSizeResponse" name="getAccountBillingArrangementListSizeResponse">
+
+
+          </wsdl:output>
+
+
+            <wsdl:fault message="intf:CMException" name="CMException">
+
+
+          </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+    </wsdl:portType>
+
+
+    <wsdl:binding name="CM_AccountServicesSoapBinding" type="intf:AccountServices">
+
+
+        <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+
+        <wsdl:operation name="getAccountProductsNotInCl">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountProductsNotInClRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountProductsNotInClResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="l9GetAccResponsibilityType">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="l9GetAccResponsibilityTypeRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="l9GetAccResponsibilityTypeResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBillingArrangementList">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountBillingArrangementListRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountBillingArrangementListResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBillingArrangementList1">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountBillingArrangementList1Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountBillingArrangementList1Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="updateAccount">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="updateAccountRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="updateAccountResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount3">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount3Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount3Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount4">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount4Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount4Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount2">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount2Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount2Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount1">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount1Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount1Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccountRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccountResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount8">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount8Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount8Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount7">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount7Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount7Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount5">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount5Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount5Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="createNewAccount6">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="createNewAccount6Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="createNewAccount6Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="changeAccountingManagementInfo">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="changeAccountingManagementInfoRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="changeAccountingManagementInfoResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountHeader1">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountHeader1Request">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountHeader1Response">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountHeader">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountHeaderRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountHeaderResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+        <wsdl:operation name="getAccountBillingArrangementListSize">
+
+
+            <wsdlsoap:operation soapAction=""/>
+
+
+            <wsdl:input name="getAccountBillingArrangementListSizeRequest">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:input>
+
+
+            <wsdl:output name="getAccountBillingArrangementListSizeResponse">
+
+
+                <wsdlsoap:body use="literal"/>
+
+
+            </wsdl:output>
+
+
+            <wsdl:fault name="CMException">
+
+
+                <wsdlsoap:fault name="CMException" use="literal"/>
+
+
+            </wsdl:fault>
+
+
+        </wsdl:operation>
+
+
+    </wsdl:binding>
+
+
+    <wsdl:service name="AccountServicesService">
+
+
+        <wsdl:port binding="intf:CM_AccountServicesSoapBinding" name="CM_AccountServices">
+
+
+            <wsdlsoap:address location="http://10.38.134.17:20001/awsi_cm9_flat/services/CM_AccountServices"/>
+
+
+        </wsdl:port>
+
+
+    </wsdl:service>
+
+
+</wsdl:definitions>
