@@ -2,6 +2,7 @@ package com.oracle.soapexample.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.oracle.example.testing.soap.ws.AR_ARBIRAccountServices.FindAccountById;
@@ -20,11 +21,13 @@ import com.oracle.soapexample.common.BeanUtils;
 
 @Service
 public class BackendService {
-	public static Logger logger = LoggerFactory.getLogger(BackendService.class);	
+	public static Logger logger = LoggerFactory.getLogger(BackendService.class);
+	@Autowired
+	private CommonService commonService;
 	public GetTokenResponse execuGetTokenResponse(GetToken request) {
 
 		ASMTicketClient client = BeanUtils.getASMTicketClientContext();
-		GetTokenResponse response = client.getTokenResponse(request);
+		GetTokenResponse response = client.getTokenResponse(request, commonService);
 		return response;
 	}
 

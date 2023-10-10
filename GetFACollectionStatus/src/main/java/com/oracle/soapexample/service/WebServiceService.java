@@ -1,5 +1,7 @@
 package com.oracle.soapexample.service;
 
+import javax.xml.datatype.XMLGregorianCalendar;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,30 +29,82 @@ import com.oracle.example.testing.soap.ws.CM_SearchServices.YesNoIndicatorInfo;
 import com.oracle.example.testing.soap.ws.soap.AuthenticationHeader;
 import com.oracle.example.testing.soap.ws.soap.GetFACollectionStatusRq;
 import com.oracle.example.testing.soap.ws.soap.GetFACollectionStatusRs;
+import com.oracle.soapexample.Client.SendToKafkaClient;
+import com.oracle.soapexample.common.CommonUtils;
 
 import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.JAXBException;
 
 @Service
 public class WebServiceService {
 	public static Logger logger = LoggerFactory.getLogger(WebServiceService.class);
+	@Autowired
+	private CommonService commonService;
+	
+	@Autowired
+	private SendToKafkaClient kafkaClient;
+	
 	@Autowired 
 	private BackendService backendService;
 	
 	public GetFACollectionStatusRs service(GetFACollectionStatusRq request, AuthenticationHeader header)  {
+		String rq = null;
+		try {
+			rq = CommonService.objectToXmlString(request);
+		} catch (JAXBException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		commonService.createLog(logger, CommonUtils.LOGGER_INFO , String.format("Request received. GetFACollectionStatus DTO: %s", rq));
+		
+		String serviceName = CommonUtils.SERVICENAME_GETFACOLLECTIONSTATUS;
+		String systemName = CommonUtils.SYSTEMNAME_TC;
+		String projectName = CommonUtils.PROJECTNAME_GETFACOLLECTIONSTATUS;
+		Boolean isError = false;
+		
 		GetFACollectionStatusRs response = new GetFACollectionStatusRs();
 		
 		if ("osb".equalsIgnoreCase(header.getUserName()) && "welcome1".equalsIgnoreCase(header.getPassWord())) {
+			if (Boolean.FALSE.equals(isError)) { // if error not true, continue. Otherwise skip all steps
 			try {
+				commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format("Steps 1 - generate ASM Ticket"));
+				XMLGregorianCalendar dateReqTime = commonService.generateXmlGregorianDateNow();
+				
 				//Build request to hit ASMTicket
 				GetToken reqGetToken = new GetToken();
 				reqGetToken.setApplicationName("TC");
+
+				String logOutASMTicket = null;
+				try {
+					logOutASMTicket = CommonService.objectToXmlString(reqGetToken);
+				} catch (JAXBException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload OUT ASMTicket : %n%s", logOutASMTicket));
+				
+				long requestTimeASMTicket = dateReqTime.toGregorianCalendar().getTimeInMillis() / 1000;
+				kafkaClient.sendKafka(CommonUtils.LOG_OUT, logOutASMTicket, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, 0, requestTimeASMTicket);
 				
 				//Hit API ASMTicket
 				GetTokenResponse getTokenResp = backendService.execuGetTokenResponse(reqGetToken);
-			
+
+				String logInASMTicket = null;
+				try {
+					logInASMTicket = CommonService.objectToXmlString(getTokenResp);
+				} catch (JAXBException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN ASMTicket : %n%s", logInASMTicket));
+				kafkaClient.sendKafka(CommonUtils.LOG_IN, logInASMTicket, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeASMTicket);
+				
 				L9RetrieveOnlyAccountIdByResourceResponse l9RetrieveOnlyAccountRs = new L9RetrieveOnlyAccountIdByResourceResponse();
 				if (request.getMSISDN() != null) {
 					try {
+						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format("Steps 2 - call L9RetrieveOnlyAccountIdByResource"));
+						
 						//Build request to hit l9RetrieveOnlyAccountIdByResource
 						L9RetrieveOnlyAccountIdByResource l9Retrieve = new L9RetrieveOnlyAccountIdByResource();
 						ObjectFactory objFactory = new ObjectFactory();
@@ -64,19 +118,46 @@ public class WebServiceService {
 						
 						l9Retrieve.setResourceInfo(objFactory.createL9RetrieveOnlyAccountIdByResourceResourceInfo(searchInfo));
 						l9Retrieve.setAwsiHeader(objFactory.createL9SearchAccountByResourceAwsiHeader(hdr));
-					
+
+						String logOutL9RetrieveOnlyAccountIdByResource = null;
+						try {
+							logOutL9RetrieveOnlyAccountIdByResource = CommonService.objectToXmlString(l9Retrieve);
+						} catch (JAXBException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload OUT L9RetrieveOnlyAccountIdByResource : %n%s", logOutL9RetrieveOnlyAccountIdByResource));
+						long requestTimeRetrieveSubs = dateReqTime.toGregorianCalendar().getTimeInMillis() / 1000;
+						kafkaClient.sendKafka(CommonUtils.LOG_OUT, logOutL9RetrieveOnlyAccountIdByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, 0, requestTimeRetrieveSubs);
+				
 						//Hit API SearchSubsByResource
 						l9RetrieveOnlyAccountRs = backendService.execuRetrieveOnlyAccountResponse(l9Retrieve);
+
+						String logInL9RetrieveOnlyAccountIdByResource = null;
+						try {
+							logInL9RetrieveOnlyAccountIdByResource = CommonService.objectToXmlString(l9RetrieveOnlyAccountRs);
+						} catch (JAXBException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN L9RetrieveOnlyAccountIdByResource : %n%s", logInL9RetrieveOnlyAccountIdByResource));
+						kafkaClient.sendKafka(CommonUtils.LOG_IN, logInL9RetrieveOnlyAccountIdByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeRetrieveSubs);
 						
 					} catch (Exception l9Retrieve) {
 						l9Retrieve.printStackTrace();
+						commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", l9Retrieve));
 						response.setErrorCode("0003");
 						response.setErrorMsg(l9Retrieve.getMessage());
+						commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format(
+								"Error happened. Skipping all steps. : ReturnCode:%s, ReturnMessage:%s",
+								response.getErrorCode(), response.getErrorMsg()));
 					}
 				} 	
 				
 				//Build request to hit getAccountBillingArrangementList
 				try {
+					commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format("Steps 3 - call GetAccountBillingArrangementList"));
+					
 					GetAccountBillingArrangementList getAccountBilling = new GetAccountBillingArrangementList();
 					com.oracle.example.testing.soap.ws.CM_AccountServices.ObjectFactory objFactoryGetAcc = new com.oracle.example.testing.soap.ws.CM_AccountServices.ObjectFactory();
 					
@@ -101,12 +182,36 @@ public class WebServiceService {
 					
 					getAccountBilling.setAccountIdInfo(objFactoryGetAcc.createGetAccountBillingArrangementListAccountIdInfo(accIdInfo));
 					getAccountBilling.setAwsiHeader(objFactoryGetAcc.createGetAccountProductsNotInClAwsiHeader(hdr2));
+
+					String logOutGetAccountBillingArrangementList = null;
+					try {
+						logOutGetAccountBillingArrangementList = CommonService.objectToXmlString(getAccountBilling);
+					} catch (JAXBException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload OUT GetAccountBillingArrangementList : %n%s", logOutGetAccountBillingArrangementList));
+					long requestTimeGetAcc = dateReqTime.toGregorianCalendar().getTimeInMillis() / 1000;
+					kafkaClient.sendKafka(CommonUtils.LOG_OUT, logOutGetAccountBillingArrangementList, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, 0, requestTimeGetAcc);
 					
 					//Hit API getAccountBillingArrangementList
 					GetAccountBillingArrangementListResponse getAccountBillingArrangementListRs = backendService.execuGetAccountBillingResponse(getAccountBilling);
+					
+					String logInGetAccountBillingArrangementList = null;
+					try {
+						logInGetAccountBillingArrangementList = CommonService.objectToXmlString(getAccountBillingArrangementListRs);
+					} catch (JAXBException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN GetAccountBillingArrangementList : %n%s", logInGetAccountBillingArrangementList));
+					kafkaClient.sendKafka(CommonUtils.LOG_IN, logInGetAccountBillingArrangementList, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeGetAcc);
+					
 					if (getAccountBillingArrangementListRs.getGetAccountBillingArrangementListReturn() != null) {
 						//Build Request FindAccountById
 						try {
+							commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format("Steps 4 - call FindAccountById"));
+							
 							FindAccountById findAcc = new FindAccountById();
 							com.oracle.example.testing.soap.ws.AR_ARBIRAccountServices.ObjectFactory objFactoryFindAcc = new com.oracle.example.testing.soap.ws.AR_ARBIRAccountServices.ObjectFactory();
 							
@@ -124,6 +229,17 @@ public class WebServiceService {
 							
 							findAcc.setAccountIdInfo(objFactoryFindAcc.createSearchBackoutsByAccountIdAccountIdInfo(accountIdInfo));
 							findAcc.setAwsiHeader(objFactoryFindAcc.createSearchBackoutsByAccountIdAwsiHeader(hdr3));
+
+							String logOutFindAccountById = null;
+							try {
+								logOutFindAccountById = CommonService.objectToXmlString(findAcc);
+							} catch (JAXBException e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
+							commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload OUT FindAccountById : %n%s", logOutFindAccountById));
+							long requestTimeFindAcc = dateReqTime.toGregorianCalendar().getTimeInMillis() / 1000;
+							kafkaClient.sendKafka(CommonUtils.LOG_OUT, logOutFindAccountById, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, 0, requestTimeFindAcc);
 							
 							//Hit API findAccountById
 							FindAccountByIdResponse findAccountByIdRs= backendService.execuFindAccountByIdResponse(findAcc);
@@ -144,6 +260,16 @@ public class WebServiceService {
 								String result = new String("N");
 								response.setIsInCollection(result);
 							}
+
+							String logInFindAccountById = null;
+							try {
+								logInFindAccountById = CommonService.objectToXmlString(findAccountByIdRs);
+							} catch (JAXBException e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
+							commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN FindAccountById : %n%s", logInFindAccountById));
+							kafkaClient.sendKafka(CommonUtils.LOG_IN, logInFindAccountById, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeFindAcc);
 							
 							response.setErrorCode("0000");
 							response.setErrorMsg("Success");
@@ -161,20 +287,33 @@ public class WebServiceService {
 					}
 				} catch (Exception getAccountBilling) {
 					getAccountBilling.printStackTrace();
+					commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", getAccountBilling));
 					response.setErrorCode("0004");
 					response.setErrorMsg(getAccountBilling.getMessage());
+					commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format(
+							"Error happened. Skipping all steps. : ReturnCode:%s, ReturnMessage:%s",
+							response.getErrorCode(), response.getErrorMsg()));
 				}
 			} catch (Exception e) {
 				e.printStackTrace();
+				commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", e));
 				response.setErrorCode("0002");
 				response.setErrorMsg(e.getMessage());
 				response.setTrxId(request.getTrxId());
+				commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format(
+						"Error happened. Skipping all steps. : ReturnCode:%s, ReturnMessage:%s",
+						response.getErrorCode(), response.getErrorMsg()));
+			}
 			}
 		}
 		else {
+			commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", "Authentication Error"));
 			response.setErrorCode("0001");
 			response.setErrorMsg("Authentication Error");
 			response.setTrxId(request.getTrxId());
+			commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format(
+					"Error happened. Skipping all steps. : ReturnCode:%s, ReturnMessage:%s",
+					response.getErrorCode(), response.getErrorMsg()));
 		}
 			
 		

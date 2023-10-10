@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.Resource;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.ws.transport.WebServiceMessageSender;
 import org.springframework.ws.transport.http.HttpComponentsMessageSender;
@@ -24,8 +25,17 @@ import com.oracle.soapexample.Client.RetrieveOnlyAccountClient;
 
 @Configuration
 public class BackendConfig {
-	@Value("${service.timeout}")
+	@Value("${service.timeout:3000}")
     private int timeout;
+	
+	@Value("${trust.store.isactive:false}")
+    private boolean isActive;
+	
+	@Value("${trust.store.location:}")
+    private Resource resourceLocation;
+	
+	@Value("${trust.store.password:}")
+	private String resourcePassword;
 	
 	@Value("${service.url.asmticket}")
     private String ASMTicketUrl;
@@ -39,8 +49,8 @@ public class BackendConfig {
 	@Value("${service.url.findaccountbyid}")
     private String FindAccountByIdUrl;
 	
-	@Bean("webServiceMessageSender")
-    public WebServiceMessageSender webServiceMessageSender() throws Exception {
+	@Bean("ASMTicketMessageSender")
+    public WebServiceMessageSender ASMTicketMessageSender() throws Exception {
         HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
         httpComponentsMessageSender.setConnectionTimeout(timeout);
         httpComponentsMessageSender.setReadTimeout(timeout);
@@ -48,23 +58,73 @@ public class BackendConfig {
         return httpComponentsMessageSender;
     }
 	
-	public HttpClient httpClient() throws Exception {
-	      return HttpClientBuilder.create().setSSLSocketFactory(sslConnectionSocketFactory())
-	          .addInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
-	    }
+	@Bean("FindAccountMessageSender")
+    public WebServiceMessageSender FindAccountMessageSender() throws Exception {
+        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
+        httpComponentsMessageSender.setConnectionTimeout(timeout);
+        httpComponentsMessageSender.setReadTimeout(timeout);
+        httpComponentsMessageSender.setHttpClient(httpsClient());
+        return httpComponentsMessageSender;
+    }
 	
-	 public SSLConnectionSocketFactory sslConnectionSocketFactory() throws Exception {
-	      // NoopHostnameVerifier essentially turns hostname verification off as otherwise following error
-	      // is thrown: java.security.cert.CertificateException: No name matching localhost found
-	      return new SSLConnectionSocketFactory(sslContext(), NoopHostnameVerifier.INSTANCE);
-	    }
-	 public SSLContext sslContext() throws Exception {
-	      return SSLContextBuilder.create()
-//	          .loadTrustMaterial(new TrustSelfSignedStrategy()).build();
-	              .loadTrustMaterial(new TrustAllStrategy()).build();
-	    }
-	 
-	
+	@Bean("GetAccountMessageSender")
+    public WebServiceMessageSender GetAccountMessageSender() throws Exception {
+        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
+        httpComponentsMessageSender.setConnectionTimeout(timeout);
+        httpComponentsMessageSender.setReadTimeout(timeout);
+        httpComponentsMessageSender.setHttpClient(httpsClient());
+        return httpComponentsMessageSender;
+    }
+
+	@Bean("RetrieveAccountMessageSender")
+    public WebServiceMessageSender RetrieveAccountMessageSender() throws Exception {
+        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
+        httpComponentsMessageSender.setConnectionTimeout(timeout);
+        httpComponentsMessageSender.setReadTimeout(timeout);
+        httpComponentsMessageSender.setHttpClient(httpsClient());
+        return httpComponentsMessageSender;
+    }
+
+	//https
+		public HttpClient httpsClient() throws Exception {
+		      return HttpClientBuilder.create().setSSLSocketFactory(sslConnectionSocketFactoryHttps())
+		          .addInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
+		    }
+		
+		 public SSLConnectionSocketFactory sslConnectionSocketFactoryHttps() throws Exception {
+		      // NoopHostnameVerifier essentially turns hostname verification off as otherwise following error
+		      // is thrown: java.security.cert.CertificateException: No name matching localhost found
+		      return new SSLConnectionSocketFactory(sslContextHttps(), NoopHostnameVerifier.INSTANCE);
+		    }
+		 
+		 public SSLContext sslContextHttps() throws Exception {
+			 if(isActive) {
+			 		return SSLContextBuilder.create()
+				              .loadTrustMaterial(resourceLocation.getURL(), resourcePassword.toCharArray()).build();
+			 	}else {
+			 		return SSLContextBuilder.create()
+				              .loadTrustMaterial(new TrustAllStrategy()).build();
+			 	}
+		    }
+		 
+		 
+		 	//http
+			public HttpClient httpClient() throws Exception {
+			      return HttpClientBuilder.create().setSSLSocketFactory(sslConnectionSocketFactory())
+			          .addInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
+			    }
+			
+			 public SSLConnectionSocketFactory sslConnectionSocketFactory() throws Exception {
+			      // NoopHostnameVerifier essentially turns hostname verification off as otherwise following error
+			      // is thrown: java.security.cert.CertificateException: No name matching localhost found
+			      return new SSLConnectionSocketFactory(sslContext(), NoopHostnameVerifier.INSTANCE);
+			    }
+			 
+			 public SSLContext sslContext() throws Exception {
+				 		return SSLContextBuilder.create()
+					              .loadTrustMaterial(new TrustAllStrategy()).build();
+			    }
+		  
 	 @Bean("ASMTicketMarshaller")
 	    public Jaxb2Marshaller asmTicketMarshaller() {
 	        Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
@@ -73,12 +133,12 @@ public class BackendConfig {
 	    }
 	 
 	@Bean("ASMTicketClient")
-	    public  ASMTicketClient asmTicketClient(@Qualifier("ASMTicketMarshaller") Jaxb2Marshaller marshaller, @Qualifier("webServiceMessageSender") WebServiceMessageSender webServiceMessageSender) {
+	    public  ASMTicketClient asmTicketClient(@Qualifier("ASMTicketMarshaller") Jaxb2Marshaller marshaller, @Qualifier("ASMTicketMessageSender") WebServiceMessageSender ASMTicketMessageSender) {
 	    	ASMTicketClient client = new ASMTicketClient();
 	        client.setDefaultUri(ASMTicketUrl);
 	        client.setMarshaller(marshaller);
 	        client.setUnmarshaller(marshaller);
-	        client.setMessageSender(webServiceMessageSender);
+	        client.setMessageSender(ASMTicketMessageSender);
 	        return client;
 	    }
 	
@@ -90,12 +150,12 @@ public class BackendConfig {
 	    }
 	 
 	 @Bean("RetrieveOnlyAccountClient")
-	 public RetrieveOnlyAccountClient retrieveOnlyAccountClient(@Qualifier("RetrieveOnlyAccountMarshaller") Jaxb2Marshaller marshaller, @Qualifier("webServiceMessageSender") WebServiceMessageSender webServiceMessageSender) {
+	 public RetrieveOnlyAccountClient retrieveOnlyAccountClient(@Qualifier("RetrieveOnlyAccountMarshaller") Jaxb2Marshaller marshaller, @Qualifier("RetrieveAccountMessageSender") WebServiceMessageSender RetrieveAccountMessageSender) {
 		 RetrieveOnlyAccountClient client = new RetrieveOnlyAccountClient();
 	    	client.setDefaultUri(RetrieveOnlyAccountUrl);
 	    	client.setMarshaller(marshaller);
 	    	client.setUnmarshaller(marshaller);
-	    	client.setMessageSender(webServiceMessageSender);
+	    	client.setMessageSender(RetrieveAccountMessageSender);
 	        return client;
 	    }
 	
@@ -107,12 +167,12 @@ public class BackendConfig {
     }
  
 @Bean("GetAccountBillingClient")
-    public  GetAccountBillingClient getExtendedClient(@Qualifier("GetAccountBillingMarshaller") Jaxb2Marshaller marshaller, @Qualifier("webServiceMessageSender") WebServiceMessageSender webServiceMessageSender) {
+    public  GetAccountBillingClient getExtendedClient(@Qualifier("GetAccountBillingMarshaller") Jaxb2Marshaller marshaller, @Qualifier("GetAccountMessageSender") WebServiceMessageSender GetAccountMessageSender) {
 	GetAccountBillingClient client = new GetAccountBillingClient();
     	client.setDefaultUri(GetAccountBillingUrl);
     	client.setMarshaller(marshaller);
     	client.setUnmarshaller(marshaller);
-    	client.setMessageSender(webServiceMessageSender);
+    	client.setMessageSender(GetAccountMessageSender);
         return client;
     }
 
@@ -124,12 +184,12 @@ public Jaxb2Marshaller findAccountByIdMarshaller() {
 }
 
 @Bean("FindAccountByIdClient")
-public  FindAccountByIdClient findAccountByIdClient(@Qualifier("FindAccountByIdMarshaller") Jaxb2Marshaller marshaller, @Qualifier("webServiceMessageSender") WebServiceMessageSender webServiceMessageSender) {
+public  FindAccountByIdClient findAccountByIdClient(@Qualifier("FindAccountByIdMarshaller") Jaxb2Marshaller marshaller, @Qualifier("FindAccountMessageSender") WebServiceMessageSender FindAccountMessageSender) {
 	FindAccountByIdClient client = new FindAccountByIdClient();
 	client.setDefaultUri(FindAccountByIdUrl);
 	client.setMarshaller(marshaller);
 	client.setUnmarshaller(marshaller);
-	client.setMessageSender(webServiceMessageSender);
+	client.setMessageSender(FindAccountMessageSender);
     return client;
 }
 }
