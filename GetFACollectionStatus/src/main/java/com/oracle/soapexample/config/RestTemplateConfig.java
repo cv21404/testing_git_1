@@ -41,7 +41,7 @@ public class RestTemplateConfig {
 
 	@Bean
 	 public RestTemplate restTemplate() {
-		RequestConfig config = RequestConfig.custom().setConnectionRequestTimeout(timeout, TimeUnit.MILLISECONDS).setConnectTimeout(timeout, TimeUnit.MILLISECONDS).build();
+		RequestConfig config = RequestConfig.custom().setResponseTimeout(timeout, TimeUnit.MILLISECONDS).setConnectionRequestTimeout(timeout, TimeUnit.MILLISECONDS).setConnectTimeout(timeout, TimeUnit.MILLISECONDS).build();
 		
 	     SSLContext sslContext = null;
 		 try {

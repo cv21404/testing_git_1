@@ -34,11 +34,14 @@ import jakarta.xml.bind.JAXBContext;
 		public GetFACollectionStatusRs Service(@RequestPayload JAXBElement<GetFACollectionStatusRq> req, @SoapHeader("{http://www.oracle.com}AuthenticationHeader") SoapHeaderElement auth)
 		{
 			GetFACollectionStatusRs response = new GetFACollectionStatusRs();
+			try {
 			GetFACollectionStatusRq request = req.getValue();
 			AuthenticationHeader header = this.getAuthentication(auth);
-			
 			response = webService.service(request, header);
-
+			}catch (Exception e) {
+				response.setErrorCode("9999");
+				response.setErrorMsg("Internal Server Error");
+			}
 			return response;
 			
 			

@@ -97,8 +97,10 @@ public class WebServiceService {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
+				XMLGregorianCalendar dateResTime = commonService.generateXmlGregorianDateNow();
+				long responseTime = dateResTime.toGregorianCalendar().getTimeInMillis() / 1000;
 				commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN ASMTicket : %n%s", logInASMTicket));
-				kafkaClient.sendKafka(CommonUtils.LOG_IN, logInASMTicket, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeASMTicket);
+				kafkaClient.sendKafka(CommonUtils.LOG_IN, logInASMTicket, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime, requestTimeASMTicket);
 				
 				L9RetrieveOnlyAccountIdByResourceResponse l9RetrieveOnlyAccountRs = new L9RetrieveOnlyAccountIdByResourceResponse();
 				if (request.getMSISDN() != null) {
@@ -140,8 +142,11 @@ public class WebServiceService {
 							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
+						XMLGregorianCalendar dateResTime2 = commonService.generateXmlGregorianDateNow();
+						long responseTime2 = dateResTime2.toGregorianCalendar().getTimeInMillis() / 1000;
+						
 						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN L9RetrieveOnlyAccountIdByResource : %n%s", logInL9RetrieveOnlyAccountIdByResource));
-						kafkaClient.sendKafka(CommonUtils.LOG_IN, logInL9RetrieveOnlyAccountIdByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeRetrieveSubs);
+						kafkaClient.sendKafka(CommonUtils.LOG_IN, logInL9RetrieveOnlyAccountIdByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime2, requestTimeRetrieveSubs);
 						
 					} catch (Exception l9Retrieve) {
 						l9Retrieve.printStackTrace();
@@ -204,8 +209,11 @@ public class WebServiceService {
 						// TODO Auto-generated catch block
 						e.printStackTrace();
 					}
+					XMLGregorianCalendar dateResTime3 = commonService.generateXmlGregorianDateNow();
+					long responseTime3 = dateResTime3.toGregorianCalendar().getTimeInMillis() / 1000;
+					
 					commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN GetAccountBillingArrangementList : %n%s", logInGetAccountBillingArrangementList));
-					kafkaClient.sendKafka(CommonUtils.LOG_IN, logInGetAccountBillingArrangementList, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeGetAcc);
+					kafkaClient.sendKafka(CommonUtils.LOG_IN, logInGetAccountBillingArrangementList, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime3, requestTimeGetAcc);
 					
 					if (getAccountBillingArrangementListRs.getGetAccountBillingArrangementListReturn() != null) {
 						//Build Request FindAccountById
@@ -268,16 +276,23 @@ public class WebServiceService {
 								// TODO Auto-generated catch block
 								e.printStackTrace();
 							}
+							XMLGregorianCalendar dateResTime4 = commonService.generateXmlGregorianDateNow();
+							long responseTime4 = dateResTime4.toGregorianCalendar().getTimeInMillis() / 1000;
+							
 							commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN FindAccountById : %n%s", logInFindAccountById));
-							kafkaClient.sendKafka(CommonUtils.LOG_IN, logInFindAccountById, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, System.currentTimeMillis(), requestTimeFindAcc);
+							kafkaClient.sendKafka(CommonUtils.LOG_IN, logInFindAccountById, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime4, requestTimeFindAcc);
 							
 							response.setErrorCode("0000");
 							response.setErrorMsg("Success");
 							response.setTrxId(request.getTrxId());
 						} catch (Exception findAccountById) {
 							findAccountById.printStackTrace();
-							response.setErrorCode("0000");
-							response.setErrorMsg("Success");
+							commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", getAccountBilling));
+							response.setErrorCode("0005");
+							response.setErrorMsg(findAccountById.getMessage());
+							commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format(
+									"Error happened. Skipping all steps. : ReturnCode:%s, ReturnMessage:%s",
+									response.getErrorCode(), response.getErrorMsg()));
 						}
 					} else {
 						response.setIsInCollection("Y");

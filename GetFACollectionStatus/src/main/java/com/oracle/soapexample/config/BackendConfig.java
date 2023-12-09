@@ -1,13 +1,22 @@
 package com.oracle.soapexample.config;
 
+import java.security.KeyManagementException;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.TimeUnit;
+
 import javax.net.ssl.SSLContext;
 
-import org.apache.http.client.HttpClient;
-import org.apache.http.conn.ssl.NoopHostnameVerifier;
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.TrustAllStrategy;
-import org.apache.http.impl.client.HttpClientBuilder;
-import org.apache.http.ssl.SSLContextBuilder;
+import org.apache.hc.client5.http.classic.HttpClient;
+import org.apache.hc.client5.http.config.RequestConfig;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.client5.http.io.HttpClientConnectionManager;
+import org.apache.hc.client5.http.ssl.NoopHostnameVerifier;
+import org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory;
+import org.apache.hc.client5.http.ssl.TrustAllStrategy;
+import org.apache.hc.core5.ssl.SSLContexts;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -15,8 +24,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.ws.transport.WebServiceMessageSender;
-import org.springframework.ws.transport.http.HttpComponentsMessageSender;
-import org.springframework.ws.transport.http.HttpComponentsMessageSender.RemoveSoapHeadersInterceptor;
+import org.springframework.ws.transport.http.HttpComponents5MessageSender;
+import org.springframework.ws.transport.http.HttpComponents5MessageSender.RemoveSoapHeadersInterceptor;
 
 import com.oracle.soapexample.Client.ASMTicketClient;
 import com.oracle.soapexample.Client.FindAccountByIdClient;
@@ -51,80 +60,64 @@ public class BackendConfig {
 	
 	@Bean("ASMTicketMessageSender")
     public WebServiceMessageSender ASMTicketMessageSender() throws Exception {
-        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
-        httpComponentsMessageSender.setConnectionTimeout(timeout);
-        httpComponentsMessageSender.setReadTimeout(timeout);
-        httpComponentsMessageSender.setHttpClient(httpClient());
-        return httpComponentsMessageSender;
+		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpClient());
+        return httpComponents5MessageSender;
     }
 	
 	@Bean("FindAccountMessageSender")
     public WebServiceMessageSender FindAccountMessageSender() throws Exception {
-        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
-        httpComponentsMessageSender.setConnectionTimeout(timeout);
-        httpComponentsMessageSender.setReadTimeout(timeout);
-        httpComponentsMessageSender.setHttpClient(httpsClient());
-        return httpComponentsMessageSender;
+		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpsClient());
+        return httpComponents5MessageSender;
     }
 	
 	@Bean("GetAccountMessageSender")
     public WebServiceMessageSender GetAccountMessageSender() throws Exception {
-        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
-        httpComponentsMessageSender.setConnectionTimeout(timeout);
-        httpComponentsMessageSender.setReadTimeout(timeout);
-        httpComponentsMessageSender.setHttpClient(httpsClient());
-        return httpComponentsMessageSender;
+		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpsClient());
+        return httpComponents5MessageSender;
     }
 
 	@Bean("RetrieveAccountMessageSender")
     public WebServiceMessageSender RetrieveAccountMessageSender() throws Exception {
-        HttpComponentsMessageSender httpComponentsMessageSender = new HttpComponentsMessageSender();
-        httpComponentsMessageSender.setConnectionTimeout(timeout);
-        httpComponentsMessageSender.setReadTimeout(timeout);
-        httpComponentsMessageSender.setHttpClient(httpsClient());
-        return httpComponentsMessageSender;
+		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpsClient());
+        return httpComponents5MessageSender;
     }
 
-	//https
-		public HttpClient httpsClient() throws Exception {
-		      return HttpClientBuilder.create().setSSLSocketFactory(sslConnectionSocketFactoryHttps())
-		          .addInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
-		    }
-		
-		 public SSLConnectionSocketFactory sslConnectionSocketFactoryHttps() throws Exception {
-		      // NoopHostnameVerifier essentially turns hostname verification off as otherwise following error
-		      // is thrown: java.security.cert.CertificateException: No name matching localhost found
-		      return new SSLConnectionSocketFactory(sslContextHttps(), NoopHostnameVerifier.INSTANCE);
-		    }
-		 
-		 public SSLContext sslContextHttps() throws Exception {
-			 if(isActive) {
-			 		return SSLContextBuilder.create()
-				              .loadTrustMaterial(resourceLocation.getURL(), resourcePassword.toCharArray()).build();
-			 	}else {
-			 		return SSLContextBuilder.create()
-				              .loadTrustMaterial(new TrustAllStrategy()).build();
-			 	}
-		    }
-		 
-		 
-		 	//http
-			public HttpClient httpClient() throws Exception {
-			      return HttpClientBuilder.create().setSSLSocketFactory(sslConnectionSocketFactory())
-			          .addInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
-			    }
+	//http 	
+	public HttpClient httpClient() throws Exception {
+		try {
+			RequestConfig config = RequestConfig.custom().setResponseTimeout(timeout, TimeUnit.MILLISECONDS).setConnectionRequestTimeout(timeout, TimeUnit.MILLISECONDS).setConnectTimeout(timeout, TimeUnit.MILLISECONDS).build();
+			SSLContext sslContext = SSLContexts.custom().loadTrustMaterial(new TrustAllStrategy()).build();
+			SSLConnectionSocketFactory sslSocketFactory = new SSLConnectionSocketFactory(sslContext, new NoopHostnameVerifier());
+			HttpClientConnectionManager httpClient = PoolingHttpClientConnectionManagerBuilder.create().setSSLSocketFactory(sslSocketFactory).build();
+			CloseableHttpClient test = HttpClients.custom().setConnectionManager(httpClient).setDefaultRequestConfig(config).addRequestInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
 			
-			 public SSLConnectionSocketFactory sslConnectionSocketFactory() throws Exception {
-			      // NoopHostnameVerifier essentially turns hostname verification off as otherwise following error
-			      // is thrown: java.security.cert.CertificateException: No name matching localhost found
-			      return new SSLConnectionSocketFactory(sslContext(), NoopHostnameVerifier.INSTANCE);
-			    }
-			 
-			 public SSLContext sslContext() throws Exception {
-				 		return SSLContextBuilder.create()
-					              .loadTrustMaterial(new TrustAllStrategy()).build();
-			    }
-		  
+			return test;
+		} catch (KeyManagementException | NoSuchAlgorithmException | KeyStoreException e) {
+			 e.printStackTrace();
+			 throw e;
+		}
+	}
+	
+	 //https
+	public HttpClient httpsClient() throws Exception {
+		try {
+			RequestConfig config = RequestConfig.custom().setResponseTimeout(timeout, TimeUnit.MILLISECONDS).setConnectionRequestTimeout(timeout, TimeUnit.MILLISECONDS).setConnectTimeout(timeout, TimeUnit.MILLISECONDS).build();
+			SSLContext sslContext = null;
+			if(isActive) {
+				sslContext = SSLContexts.custom().loadTrustMaterial(resourceLocation.getURL(), resourcePassword.toCharArray()).build();
+			}else {
+				sslContext = SSLContexts.custom().loadTrustMaterial(new TrustAllStrategy()).build();
+			}
+			SSLConnectionSocketFactory sslSocketFactory = new SSLConnectionSocketFactory(sslContext, new NoopHostnameVerifier());
+			HttpClientConnectionManager httpClient = PoolingHttpClientConnectionManagerBuilder.create().setSSLSocketFactory(sslSocketFactory).build();
+			CloseableHttpClient test = HttpClients.custom().setConnectionManager(httpClient).setDefaultRequestConfig(config).addRequestInterceptorFirst(new RemoveSoapHeadersInterceptor()).build();
+			
+			return test;
+		} catch (KeyManagementException | NoSuchAlgorithmException | KeyStoreException e) {
+			 e.printStackTrace();
+			 throw e;
+		}
+	}
 	 @Bean("ASMTicketMarshaller")
 	    public Jaxb2Marshaller asmTicketMarshaller() {
 	        Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
