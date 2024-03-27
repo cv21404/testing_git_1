@@ -13,10 +13,13 @@ import com.oracle.example.testing.soap.ws.CM_AccountServices.GetAccountBillingAr
 import com.oracle.example.testing.soap.ws.CM_AccountServices.GetAccountBillingArrangementListResponse;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.L9RetrieveOnlyAccountIdByResource;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.L9RetrieveOnlyAccountIdByResourceResponse;
+import com.oracle.example.testing.soap.ws.CM_SearchServices.SearchAccountByResource;
+import com.oracle.example.testing.soap.ws.CM_SearchServices.SearchAccountByResourceResponse;
 import com.oracle.soapexample.Client.ASMTicketClient;
 import com.oracle.soapexample.Client.FindAccountByIdClient;
 import com.oracle.soapexample.Client.GetAccountBillingClient;
 import com.oracle.soapexample.Client.RetrieveOnlyAccountClient;
+import com.oracle.soapexample.Client.*;
 import com.oracle.soapexample.common.BeanUtils;
 
 @Service
@@ -37,6 +40,13 @@ public class BackendService {
 		L9RetrieveOnlyAccountIdByResourceResponse response = client.retrieveOnlyAccountResponse(request);
 		return response;
 	}
+	
+	
+    public SearchAccountByResourceResponse execSearchAccountByResource(SearchAccountByResource request){
+        SearchAccountByResourceClient client = BeanUtils.searchAccountByResource();
+        return client.searchAccountByResource(request);
+    }
+
 	
 	public GetAccountBillingArrangementListResponse execuGetAccountBillingResponse(GetAccountBillingArrangementList request) {
 

@@ -7,7 +7,7 @@ import com.oracle.soapexample.Client.ASMTicketClient;
 import com.oracle.soapexample.Client.FindAccountByIdClient;
 import com.oracle.soapexample.Client.GetAccountBillingClient;
 import com.oracle.soapexample.Client.RetrieveOnlyAccountClient;
-
+import com.oracle.soapexample.Client.*;
 
 public class BeanUtils {
 	public static Object getBeanContext(Class beanName) {
@@ -41,4 +41,9 @@ public class BeanUtils {
 		FindAccountByIdClient findAccountByIdClient = (FindAccountByIdClient) getBeanContext("FindAccountByIdClient");
         return findAccountByIdClient;
     }
+	
+	public static SearchAccountByResourceClient searchAccountByResource(){
+        return (SearchAccountByResourceClient) getBeanContext("SearchAccountByResourceClient");
+	}
+
 }

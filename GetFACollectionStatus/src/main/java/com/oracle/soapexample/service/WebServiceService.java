@@ -22,6 +22,8 @@ import com.oracle.example.testing.soap.ws.CM_SearchServices.L9RetrieveOnlyAccoun
 import com.oracle.example.testing.soap.ws.CM_SearchServices.L9RetrieveOnlyAccountIdByResourceResponse;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.ObjectFactory;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.ResourceSearchInputInfo;
+import com.oracle.example.testing.soap.ws.CM_SearchServices.SearchAccountByResource;
+import com.oracle.example.testing.soap.ws.CM_SearchServices.SearchAccountByResourceResponse;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.SearchSubscriberByResource;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.SearchSubscriberByResourceResponse;
 import com.oracle.example.testing.soap.ws.CM_SearchServices.SubscriberSearchResultInfo;
@@ -101,43 +103,50 @@ public class WebServiceService {
 				long responseTime = dateResTime.toGregorianCalendar().getTimeInMillis() / 1000;
 				commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN ASMTicket : %n%s", logInASMTicket));
 				kafkaClient.sendKafka(CommonUtils.LOG_IN, logInASMTicket, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime, requestTimeASMTicket);
+								
+				SearchAccountByResourceResponse searchAccountByResourceRs = new SearchAccountByResourceResponse();
+
 				
-				L9RetrieveOnlyAccountIdByResourceResponse l9RetrieveOnlyAccountRs = new L9RetrieveOnlyAccountIdByResourceResponse();
 				if (request.getMSISDN() != null) {
 					try {
 						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format("Steps 2 - call L9RetrieveOnlyAccountIdByResource"));
 						
 						//Build request to hit l9RetrieveOnlyAccountIdByResource
-						L9RetrieveOnlyAccountIdByResource l9Retrieve = new L9RetrieveOnlyAccountIdByResource();
 						ObjectFactory objFactory = new ObjectFactory();
 						
-						ResourceSearchInputInfo searchInfo = new ResourceSearchInputInfo();
-						searchInfo.setParameterType(objFactory.createResourceSearchInputInfoParameterType("C"));
-						searchInfo.setParameterValue(objFactory.createResourceSearchInputInfoParameterValue(request.getMSISDN()));
+						ResourceSearchInputInfo resourceSearchInputInfo = new ResourceSearchInputInfo();
+
+	                    //input resourceSearchInputInfo
+	                    resourceSearchInputInfo.setParameterType(objFactory.createResourceSearchInputInfoParameterType("BB"));
+	                    resourceSearchInputInfo.setParameterValue(objFactory.createResourceSearchInputInfoParameterValue(request.getMSISDN()));
 						
 						JFWebServiceHeader hdr = new JFWebServiceHeader();
 						hdr.setSecuredTicket(objFactory.createJFWebServiceHeaderSecuredTicket(getTokenResp.getTicket()));
+					
 						
-						l9Retrieve.setResourceInfo(objFactory.createL9RetrieveOnlyAccountIdByResourceResourceInfo(searchInfo));
-						l9Retrieve.setAwsiHeader(objFactory.createL9SearchAccountByResourceAwsiHeader(hdr));
+						SearchAccountByResource searchAccount = new SearchAccountByResource();
+						searchAccount.setAwsiHeader(objFactory.createSearchAccountByResourceAwsiHeader(hdr));
+						searchAccount.setResourceSearchInputInfo(objFactory
+		                            .createSearchAccountByResourceResourceSearchInputInfo(resourceSearchInputInfo));
 
-						String logOutL9RetrieveOnlyAccountIdByResource = null;
+
+						String logOutSearchAccountByResource = null;
 						try {
-							logOutL9RetrieveOnlyAccountIdByResource = CommonService.objectToXmlString(l9Retrieve);
+							logOutSearchAccountByResource = CommonService.objectToXmlString(searchAccount);
 						} catch (JAXBException e) {
 							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
-						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload OUT L9RetrieveOnlyAccountIdByResource : %n%s", logOutL9RetrieveOnlyAccountIdByResource));
+						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload OUT SearchAccountByResource : %n%s", logOutSearchAccountByResource));
 						long requestTimeRetrieveSubs = dateReqTime.toGregorianCalendar().getTimeInMillis() / 1000;
-						kafkaClient.sendKafka(CommonUtils.LOG_OUT, logOutL9RetrieveOnlyAccountIdByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, 0, requestTimeRetrieveSubs);
+						kafkaClient.sendKafka(CommonUtils.LOG_OUT, logOutSearchAccountByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, 0, requestTimeRetrieveSubs);
 				
 						//Hit API SearchSubsByResource
-						l9RetrieveOnlyAccountRs = backendService.execuRetrieveOnlyAccountResponse(l9Retrieve);
+						searchAccountByResourceRs = backendService.execSearchAccountByResource(searchAccount);
 
-						String logInL9RetrieveOnlyAccountIdByResource = null;
+						String logInSearchAccountByResource = null;
 						try {
-							logInL9RetrieveOnlyAccountIdByResource = CommonService.objectToXmlString(l9RetrieveOnlyAccountRs);
+							logInSearchAccountByResource = CommonService.objectToXmlString(searchAccountByResourceRs);
 						} catch (JAXBException e) {
 							// TODO Auto-generated catch block
 							e.printStackTrace();
@@ -145,14 +154,14 @@ public class WebServiceService {
 						XMLGregorianCalendar dateResTime2 = commonService.generateXmlGregorianDateNow();
 						long responseTime2 = dateResTime2.toGregorianCalendar().getTimeInMillis() / 1000;
 						
-						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN L9RetrieveOnlyAccountIdByResource : %n%s", logInL9RetrieveOnlyAccountIdByResource));
-						kafkaClient.sendKafka(CommonUtils.LOG_IN, logInL9RetrieveOnlyAccountIdByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime2, requestTimeRetrieveSubs);
+						commonService.createLog(logger, CommonUtils.LOGGER_INFO, String.format(request.getMSISDN() + " | Payload IN SearchAccountByResource : %n%s", logInSearchAccountByResource));
+						kafkaClient.sendKafka(CommonUtils.LOG_IN, logInSearchAccountByResource, dateReqTime.toString(), request.getTrxId(), null, null, null, null, request.getMSISDN(), projectName, serviceName, null, null, responseTime2, requestTimeRetrieveSubs);
 						
-					} catch (Exception l9Retrieve) {
-						l9Retrieve.printStackTrace();
-						commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", l9Retrieve));
+					} catch (Exception searchSubscriber) {
+						searchSubscriber.printStackTrace();
+						commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format("Error. Stacktrace:%n%s", searchSubscriber));
 						response.setErrorCode("0003");
-						response.setErrorMsg(l9Retrieve.getMessage());
+						response.setErrorMsg(searchSubscriber.getMessage());
 						commonService.createLog(logger, CommonUtils.LOGGER_ERROR, String.format(
 								"Error happened. Skipping all steps. : ReturnCode:%s, ReturnMessage:%s",
 								response.getErrorCode(), response.getErrorMsg()));
@@ -168,13 +177,13 @@ public class WebServiceService {
 					
 					AccountIdInfo accIdInfo = new AccountIdInfo();
 					if (request.getMSISDN() != null) {
-						if (l9RetrieveOnlyAccountRs.getL9RetrieveOnlyAccountIdByResourceReturn().get(0) == null) {
+						if (searchAccountByResourceRs.getSearchAccountByResourceReturn().get(0) == null) {
 							response.setIsInCollection("Y");
 							response.setErrorCode("0000");
 							response.setErrorMsg("Success");
 							response.setTrxId(request.getTrxId());
 						} else {
-							accIdInfo.setAccountNo(l9RetrieveOnlyAccountRs.getL9RetrieveOnlyAccountIdByResourceReturn().get(0).getAccountNo());
+							accIdInfo.setAccountNo(searchAccountByResourceRs.getSearchAccountByResourceReturn().get(0).getAccountNo());
 						}
 						
 					} else {
@@ -225,7 +234,7 @@ public class WebServiceService {
 							
 							AccountIdInfoDt accountIdInfo = new AccountIdInfoDt();
 							if (request.getMSISDN() != null) {
-								Long accountNo = Long.valueOf(l9RetrieveOnlyAccountRs.getL9RetrieveOnlyAccountIdByResourceReturn().get(0).getAccountNo());
+								Long accountNo = Long.valueOf(searchAccountByResourceRs.getSearchAccountByResourceReturn().get(0).getAccountNo());
 								accountIdInfo.setAccountId(accountNo);
 							} else {
 								Long accountNo = Long.valueOf(request.getFAID());

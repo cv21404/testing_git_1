@@ -31,6 +31,8 @@ import com.oracle.soapexample.Client.ASMTicketClient;
 import com.oracle.soapexample.Client.FindAccountByIdClient;
 import com.oracle.soapexample.Client.GetAccountBillingClient;
 import com.oracle.soapexample.Client.RetrieveOnlyAccountClient;
+import com.oracle.soapexample.Client.*;
+
 
 @Configuration
 public class BackendConfig {
@@ -58,6 +60,9 @@ public class BackendConfig {
 	@Value("${service.url.findaccountbyid}")
     private String FindAccountByIdUrl;
 	
+    @Value("${service.url.searchAccountByResource}")
+    private String searchAccountByResourceUrl;
+	
 	@Bean("ASMTicketMessageSender")
     public WebServiceMessageSender ASMTicketMessageSender() throws Exception {
 		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpClient());
@@ -78,6 +83,12 @@ public class BackendConfig {
 
 	@Bean("RetrieveAccountMessageSender")
     public WebServiceMessageSender RetrieveAccountMessageSender() throws Exception {
+		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpsClient());
+        return httpComponents5MessageSender;
+    }
+	
+	@Bean("SearchAccountMessageSender")
+    public WebServiceMessageSender SearchAccountMessageSender() throws Exception {
 		HttpComponents5MessageSender httpComponents5MessageSender = new HttpComponents5MessageSender(httpsClient());
         return httpComponents5MessageSender;
     }
@@ -185,4 +196,25 @@ public  FindAccountByIdClient findAccountByIdClient(@Qualifier("FindAccountByIdM
 	client.setMessageSender(FindAccountMessageSender);
     return client;
 }
+
+@Bean("SearchAccountByResourceMarshaller")
+public Jaxb2Marshaller searchAccountByResourceMarshaller() {
+    Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
+    marshaller.setContextPath("com.oracle.example.testing.soap.ws.CM_SearchServices");
+    return marshaller;
+}
+
+
+@Bean("SearchAccountByResourceClient")
+public SearchAccountByResourceClient
+searchAccountByResourceClient(@Qualifier("SearchAccountByResourceMarshaller") Jaxb2Marshaller marshaller,
+                              @Qualifier("SearchAccountMessageSender") WebServiceMessageSender SearchAccountMessageSender) {
+    SearchAccountByResourceClient client = new SearchAccountByResourceClient();
+    client.setDefaultUri(searchAccountByResourceUrl);
+    client.setMarshaller(marshaller);
+    client.setUnmarshaller(marshaller);
+    client.setMessageSender(SearchAccountMessageSender);
+    return client;
+}
+
 }
