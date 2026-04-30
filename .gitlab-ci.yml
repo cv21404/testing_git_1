@@ -17,8 +17,8 @@ variables:
   # modify this section for the project
   SONAR_PROJECT_KEY: "ufo-${CI_PROJECT_NAME}"
   BUILD_OUTPUT_PATH: "target/soapexample-0.0.1-SNAPSHOT.jar"
-  JOB_NAME: "prosb-getfixfa"
-  JOB_DEFINITION_FILE: "prosb-getfixfa.hcl"
+  JOB_NAME: "prosb-fixgetfa"
+  JOB_DEFINITION_FILE: "prosb-fixgetfa.hcl"
 
 # dependency-scan-report:
 #   rules:
