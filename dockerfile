@@ -1,7 +1,11 @@
-FROM eclipse-temurin:17.0.7_7-jdk-jammy AS asmticket
+FROM jfrog.cicd.telkomsel.co.id/docker/openjdk:17-alpine-tz as prosb-fixgetfa
+
 
 WORKDIR /apps/
+COPY target/soapexample-0.0.1-SNAPSHOT.jar .
 
-COPY ./target/soapexample-0.0.1-SNAPSHOT.jar .
+ENV JAVA_OPTS = ""
 
-CMD  ["java","-jar","soapexample-0.0.1-SNAPSHOT.jar"]
+CMD ["sh", "-c", "java ${JAVA_OPTS} -jar soapexample-0.0.1-SNAPSHOT.jar"]
+
+#CMD ["java","-jar","soapexample-0.0.1-SNAPSHOT.jar"]
